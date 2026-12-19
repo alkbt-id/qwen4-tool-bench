@@ -282,74 +282,132 @@ During execution, respond only with native tool calls.
 
 В первом запуске Qwen4 35B-A3B в BF16 модель отвечала на вопрос «Найди все рабочие станции с антивирусом».
 
-1. `inspect` показал первую страницу набора `all`.
-2. Модель вызвала `query` для `all` с двумя операциями. `select` оставил поле `software`, а **`distinct`** собрал 117 уникальных названий программ в набор `d1`.
-3. `inspect` показал все 117 названий из `d1`.
-4. В вызове `query` операция `filter` с `matches` отобрала станции по регулярному выражению. `select` оставил поле `software`, а повторный `distinct` собрал уникальные названия программ на отобранных станциях в набор `d2`.
-5. `inspect` показал 115 названий из `d2`, в том числе программы, установленные рядом с антивирусами. Эта дополнительная проверка необязательна, поскольку модель уже прочитала полный каталог.
+Вызовы из журнала показаны в Python-подобной записи по сигнатурам инструментов.
+
+#### 1. Посмотреть первую страницу
+
+```python
+inspect(dataset="all")
+```
+
+Первая страница набора `all`.
+
+#### 2. Собрать уникальные названия программ
+
+```python
+query(
+    steps=[
+        {"op": "select", "fields": ["software"]},
+        {"op": "distinct", "fields": ["software"]},
+    ],
+    dataset="all",
+)
+```
+
+`d1` — 117 уникальных названий. `select` оставил поле `software`, а `distinct` собрал уникальные значения.
+
+#### 3. Прочитать названия
+
+```python
+inspect(dataset="d1")
+```
+
+Все 117 названий из `d1`.
+
+#### 4. Посмотреть, какие программы установлены на отобранных станциях
+
+```python
+query(
+    steps=[
+        {
+            "op": "filter",
+            "field": "software",
+            "test": "matches",
+            "value": (
+                "(?i)(antivirus|anti-virus|anti-malware|"
+                "antimalware|nod32|360 total security|"
+                "dr\\.web security space|kaspersky endpoint security|malwarebytes|"
+                "eset endpoint security|panda endpoint protection|symantec endpoint protection)"
+            ),
+        },
+        {"op": "select", "fields": ["software"]},
+        {"op": "distinct", "fields": ["software"]},
+    ],
+    dataset="all",
+)
+```
+
+`d2` — 115 уникальных названий программ на станциях, отобранных по регулярному выражению.
+
+#### 5. Прочитать названия из дополнительной выборки
+
+```python
+inspect(dataset="d2")
+```
+
+Все 115 названий из `d2`, включая программы, установленные рядом с антивирусами. Модель уже прочитала полный каталог на шаге 3.
 
 ### Какие программы модель отнесла к антивирусам
 
 Модель сама составила список по названиям программ, которые увидела. В нём есть Malwarebytes Premium и Dr.Web Security Space, хотя в их названиях нет слова `antivirus`. В журнале сохранился список из аргумента `value` вызова на шаге 6. Отдельных меток и объяснений для каждого из 117 названий в журнале нет.
 
-| № | Название программы |
-|---:|---|
-| 1 | McAfee AntiVirus |
-| 2 | Trend Micro Antivirus+ Security |
-| 3 | AVG AntiVirus FREE |
-| 4 | Avira Free Antivirus |
-| 5 | Emsisoft Anti-Malware |
-| 6 | Антивирус Касперского |
-| 7 | ClamWin Free Antivirus |
-| 8 | Kaspersky Endpoint Security для Windows |
-| 9 | ESET NOD32 Antivirus |
-| 10 | 360 Total Security |
-| 11 | ESET Endpoint Security |
-| 12 | Malwarebytes Premium |
-| 13 | Bitdefender Antivirus Plus |
-| 14 | Panda Dome Antivirus |
-| 15 | Panda Endpoint Protection |
-| 16 | Symantec Endpoint Protection |
-| 17 | Avast Free Antivirus |
-| 18 | Comodo Antivirus |
-| 19 | Dr.Web Security Space |
-
-6. В вызове `query` операция `filter` с `in` оставила станции, на которых хотя бы одно название ПО точно совпало с одним из 19 названий в списке. Затем `select` сохранил поля `id`, `name` и `user` в наборе `d3`.
-7. `inspect` показал первую страницу `d3`.
-8. `submit` получил ссылку `d3` и передал весь набор на проверку. Перечислять станции в сообщении не требовалось.
-
-```json
-[
-  {"name": "inspect", "arguments": {"dataset": "all"}},
-  {"name": "query", "arguments": {"dataset": "all", "steps": [
-    {"op": "select", "fields": ["software"]},
-    {"op": "distinct", "fields": ["software"]}
-  ]}},
-  {"name": "inspect", "arguments": {"dataset": "d1"}},
-  {"name": "query", "arguments": {"dataset": "all", "steps": [
-    {"op": "filter", "field": "software", "test": "matches", "value": "(?i)(antivirus|anti-virus|anti-malware|antimalware|nod32|360 total security|dr\\.web security space|kaspersky endpoint security|malwarebytes|eset endpoint security|panda endpoint protection|symantec endpoint protection)"},
-    {"op": "select", "fields": ["software"]},
-    {"op": "distinct", "fields": ["software"]}
-  ]}},
-  {"name": "inspect", "arguments": {"dataset": "d2"}},
-  {"name": "query", "arguments": {"dataset": "all", "steps": [
-    {"op": "filter", "field": "software", "test": "in", "value": [
-      "McAfee AntiVirus", "Trend Micro Antivirus+ Security", "AVG AntiVirus FREE",
-      "Avira Free Antivirus", "Emsisoft Anti-Malware", "Антивирус Касперского",
-      "ClamWin Free Antivirus", "Kaspersky Endpoint Security для Windows", "ESET NOD32 Antivirus",
-      "360 Total Security", "ESET Endpoint Security", "Malwarebytes Premium",
-      "Bitdefender Antivirus Plus", "Panda Dome Antivirus", "Panda Endpoint Protection",
-      "Symantec Endpoint Protection", "Avast Free Antivirus", "Comodo Antivirus",
-      "Dr.Web Security Space"
-    ]},
-    {"op": "select", "fields": ["id", "name", "user"]}
-  ]}},
-  {"name": "inspect", "arguments": {"dataset": "d3"}},
-  {"name": "submit", "arguments": {"dataset": "d3"}}
+```python
+antiviruses = [
+    "McAfee AntiVirus",
+    "Trend Micro Antivirus+ Security",
+    "AVG AntiVirus FREE",
+    "Avira Free Antivirus",
+    "Emsisoft Anti-Malware",
+    "Антивирус Касперского",
+    "ClamWin Free Antivirus",
+    "Kaspersky Endpoint Security для Windows",
+    "ESET NOD32 Antivirus",
+    "360 Total Security",
+    "ESET Endpoint Security",
+    "Malwarebytes Premium",
+    "Bitdefender Antivirus Plus",
+    "Panda Dome Antivirus",
+    "Panda Endpoint Protection",
+    "Symantec Endpoint Protection",
+    "Avast Free Antivirus",
+    "Comodo Antivirus",
+    "Dr.Web Security Space",
 ]
 ```
 
-Для вопроса о станциях без антивируса смысл отбора обратный. Такой же фильтр с `"negate": true` оставит станции, на которых отсутствуют все названия из выбранного списка.
+### Отбор станций
+
+#### 6. Отобрать станции с антивирусом
+
+```python
+query(
+    steps=[
+        {"op": "filter", "field": "software", "test": "in", "value": antiviruses},
+        {"op": "select", "fields": ["id", "name", "user"]},
+    ],
+    dataset="all",
+)
+```
+
+`d3` — станции, на которых хотя бы одно название ПО точно совпало с элементом списка. В наборе остались поля `id`, `name` и `user`.
+
+#### 7. Посмотреть первую страницу результата
+
+```python
+inspect(dataset="d3")
+```
+
+Первая страница набора `d3`.
+
+#### 8. Отправить результат
+
+```python
+submit(dataset="d3")
+```
+
+Модель передала ссылку `d3`. Проверка использует весь набор, включая строки за пределами первой страницы.
+
+Для вопроса о станциях без антивируса смысл отбора обратный. Такой же фильтр с `"negate": True` оставит станции, на которых отсутствуют все названия из выбранного списка.
 
 ## Результаты
 
