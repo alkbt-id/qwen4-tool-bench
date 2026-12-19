@@ -6,12 +6,12 @@
 
 ## Что получает модель
 
-В каждом запуске модель получает один вопрос без истории предыдущих ответов.
+В первом запросе к OpenRouter поле `messages[0].content` содержит [системный промпт](#системный-промпт), а `messages[1].content` содержит один из двух вопросов ниже. [Описания инструментов](#описания-инструментов-в-запросе-к-openrouter) передаются в отдельном поле `tools`. Истории предыдущих ответов в первом запросе нет.
 
 - «Найди все рабочие станции с антивирусом.»
 - «Найди все рабочие станции без антивируса.»
 
-В [системном промпте](protocol.json) описаны поля станции — идентификатор, имя компьютера, пользователь, оборудование и список установленного стороннего ПО. В поле `software` записаны названия программ, как при установке в Windows. У модели есть доступ к набору `all` через три инструмента. Весь инвентарь в контекст не загружается.
+В [системном промпте](#системный-промпт) описаны поля станции — идентификатор, имя компьютера, пользователь, оборудование и список установленного стороннего ПО. В поле `software` записаны названия программ, как при установке в Windows. У модели есть доступ к набору `all` через три инструмента. Весь инвентарь в контекст не загружается.
 
 - `query` выполняет операции над данными, в том числе фильтрацию и получение уникальных значений через `distinct`. Возвращает ссылку на набор, его размер и поля.
 - `inspect` показывает строки выбранного набора. Так модель может увидеть реальные названия программ.
@@ -90,8 +90,7 @@ TP — верно отобранные станции, FP — лишние, FN �
 
 В [protocol.json](protocol.json) лежат дословный системный промпт, оба вопроса и схемы нативных вызовов. Отдельной фазы планирования нет. С первого сообщения доступны все инструменты. Системный текст описывает поля и возможность сочетать операции, мягко рекомендует изучить данные перед фильтрацией и по возможности избегать полного построчного просмотра. В нём нет перечня антивирусов, готового фильтра или требования применять конкретную операцию. Эталонные метки остаются у проверяющей программы.
 
-<details>
-<summary>Полный системный промпт</summary>
+### Системный промпт
 
 ```text
 You are working with inventory records for Windows workstations.
@@ -111,9 +110,208 @@ For text processing, you are strongly encouraged to use the provided tools. You 
 During execution, respond only with native tool calls.
 ```
 
+### Описания инструментов в запросе к OpenRouter
+
+Ниже приведён полный массив `tools` из первого запроса. Он передаётся отдельно от системного промпта.
+
+<details open>
+<summary>Полный массив tools</summary>
+
+```json
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "query",
+      "description": "Apply the steps in order. Returns dataset (handle), count (row count), and fields (ordered field names).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "description": "Dataset handle. \"all\" is the original dataset.",
+            "default": "all"
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "required": [
+                "op"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "split",
+                    "select",
+                    "distinct",
+                    "filter",
+                    "lower",
+                    "trim",
+                    "union",
+                    "intersect",
+                    "difference"
+                  ],
+                  "description": "Operation to apply to the current rows. Supply only the arguments listed for the operation. split requires field and separator, accepts only a text field, and replaces its text with an array in the same field. select requires fields and retains only those fields. distinct requires fields and returns only those fields, one row per unique combination of their values. For array fields, distinct returns individual elements. Multiple array fields produce combinations within each input row. filter requires field, test, and value and accepts optional negate. filter keeps the whole row. For an array, a row matches if any element matches. An empty array never matches. Apply negate after checking whether the row matches. lower and trim require field and apply lowercase or whitespace trimming in place to text or to each element of an array. union, intersect, and difference each require dataset with the same fields as the current rows and compare whole rows. union keeps rows from either side, intersect keeps rows present in both, and difference keeps current rows absent from the supplied dataset."
+                },
+                "field": {
+                  "type": "string",
+                  "description": "Name of the field to operate on."
+                },
+                "separator": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Literal nonempty separator for split."
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Required for select and distinct. List the columns to keep in output order.",
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "test": {
+                  "type": "string",
+                  "enum": [
+                    "equals",
+                    "contains",
+                    "in",
+                    "matches"
+                  ],
+                  "description": "Test text by exact equality, substring containment, membership in the supplied array, or Python regex search. For an array field, test each element and match when any element matches. Empty arrays do not match. Regex uses IGNORECASE and DOTALL. Other comparisons are case-sensitive."
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "description": "Array of strings for in. String for equals, contains, and matches."
+                },
+                "negate": {
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Invert the row match after evaluating the test, including for empty arrays."
+                },
+                "dataset": {
+                  "type": "string",
+                  "description": "Right-hand dataset handle for a set operation."
+                }
+              },
+              "anyOf": [
+                {
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "select",
+                        "distinct"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "fields"
+                  ]
+                },
+                {
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "split",
+                        "filter",
+                        "lower",
+                        "trim",
+                        "union",
+                        "intersect",
+                        "difference"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "description": "Ordered list of operations, applied from first to last."
+          }
+        },
+        "required": [
+          "steps"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "inspect",
+      "description": "Read up to 256 rows per page for a dataset with a single text column, otherwise 20. Returns rows in dataset order, offset, total, and next_offset (null at the end).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "description": "Dataset handle. \"all\" is the original dataset."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Zero-based offset of the first row to read."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Field names to read. Omit for all fields."
+          }
+        },
+        "required": [
+          "dataset"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "submit",
+      "description": "Submit a final dataset. Its rows must retain the original id field and values.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "description": "Dataset handle. \"all\" is the original dataset."
+          }
+        },
+        "required": [
+          "dataset"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]
+```
+
 </details>
 
-### Инструменты
+### Как работают инструменты
+
+Таблица поясняет назначение инструментов по-русски.
 
 | Вызов | Действие и результат |
 |---|---|
