@@ -1,18 +1,14 @@
 # Как малая языковая модель ищет программы по классу
 
-В инвентаре Windows есть названия установленных программ. Готового поля «антивирус» нет. Как найти компьютеры с антивирусом и без него, если пользователь не перечислил продукты и не указал производителей?
+Сравнили Qwen 3, 3.5, 3.8 и 4 в разных квантизациях на инвентаре из 100 000 синтетических рабочих станций Windows. Проверяем, может ли модель сама определить по названиям программ, какие из них относятся к заданному классу, а затем найти нужные станции с помощью инструментов.
 
-Это воспроизводимый эксперимент с Qwen и тремя инструментами для работы с таблицами. Модель принимает решения о принадлежности программ к классу, а локальный код выполняет операции над 100 000 синтетических рабочих станций и проверяет итоговые множества идентификаторов. В центре эксперимента [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B). Обозначение A3B относится к активным параметрам, поэтому для оценки памяти стоит смотреть на полный размер весов.
+Основные вопросы — о станциях с антивирусом и без него. Перенос навыка проверяем на вопросе о станциях с IDE.
 
 ## Что получает модель
 
 ### Входные данные
 
-Синтетический инвентарь Windows содержит записи о рабочих станциях. В каждой есть идентификатор, имя компьютера, пользователь, оборудование и массив названий установленного стороннего ПО `software`. Меток класса программ в записях нет.
-
-```json
-["Mozilla Firefox", "Mozilla Thunderbird", "7-Zip"]
-```
+Модель получает доступ к исходному набору `all` через инструменты. Строки инвентаря попадают в контекст только при чтении через `inspect`. В каждой записи есть идентификатор, имя компьютера, пользователь, оборудование и массив названий установленного стороннего ПО `software`. Меток класса программ в записях нет.
 
 ### Системный промпт
 
@@ -36,231 +32,32 @@ During execution, respond only with native tool calls.
 
 ### Инструменты
 
-- `query` — Apply the steps in order. Returns dataset (handle), count (row count), and fields (ordered field names).
+| Вызов | Что делает | Описание в запросе |
+|---|---|---|
+| `query(steps, dataset="all")` | Применяет шаги по порядку. Возвращает ссылку на новый набор, число строк и список полей. | Apply the steps in order. Returns dataset (handle), count (row count), and fields (ordered field names). |
+| `inspect(dataset, offset, fields)` | Читает страницу набора. Аргументы `offset` и `fields` необязательны. Возвращает строки, смещение, общее число строк, позицию следующей страницы и прогресс просмотра. | Read up to 256 rows per page for a dataset with a single text column, otherwise 20. Returns rows in dataset order, offset, total, and next_offset (null at the end). |
+| `submit(dataset)` | Принимает ссылку на выбранный набор. Проверка использует исходные ID станций из набора, поэтому перечислять их в вызове не нужно. Модель может отправить результат сразу. | Submit a final dataset. Its rows must retain the original id field and values. |
 
-  > Operation to apply to the current rows. Supply only the arguments listed for the operation. split requires field and separator, accepts only a text field, and replaces its text with an array in the same field. select requires fields and retains only those fields. distinct requires fields and returns only those fields, one row per unique combination of their values. For array fields, distinct returns individual elements. Multiple array fields produce combinations within each input row. filter requires field, test, and value and accepts optional negate. filter keeps the whole row. For an array, a row matches if any element matches. An empty array never matches. Apply negate after checking whether the row matches. lower and trim require field and apply lowercase or whitespace trimming in place to text or to each element of an array. union, intersect, and difference each require dataset with the same fields as the current rows and compare whole rows. union keeps rows from either side, intersect keeps rows present in both, and difference keeps current rows absent from the supplied dataset.
+`distinct` и остальные операции ниже передаются как шаги `query`.
 
-- `inspect` — Read up to 256 rows per page for a dataset with a single text column, otherwise 20. Returns rows in dataset order, offset, total, and next_offset (null at the end).
-- `submit` — Submit a final dataset. Its rows must retain the original id field and values.
+Operation to apply to the current rows. Supply only the arguments listed for the operation.
 
-### Описания инструментов в запросе к OpenRouter
+| Операция | Аргументы | Описание в запросе |
+|---|---|---|
+| `split` | `field`, `separator` | split requires field and separator, accepts only a text field, and replaces its text with an array in the same field. |
+| `select` | `fields` | select requires fields and retains only those fields. |
+| `distinct` | `fields` | distinct requires fields and returns only those fields, one row per unique combination of their values. For array fields, distinct returns individual elements. Multiple array fields produce combinations within each input row. |
+| `filter` | `field`, `test`, `value`, необязательный `negate` | filter requires field, test, and value and accepts optional negate. filter keeps the whole row. For an array, a row matches if any element matches. An empty array never matches. Apply negate after checking whether the row matches. |
+| `lower`, `trim` | `field` | lower and trim require field and apply lowercase or whitespace trimming in place to text or to each element of an array. |
+| `union`, `intersect`, `difference` | `dataset` | union, intersect, and difference each require dataset with the same fields as the current rows and compare whole rows. union keeps rows from either side, intersect keeps rows present in both, and difference keeps current rows absent from the supplied dataset. |
 
-Ниже приведена полная схема инструментов для справки.
+[Полная схема инструментов в запросе к OpenRouter](protocol.json#L3-L189)
 
-<details>
-<summary>Полный массив tools</summary>
-
-```json
-[
-  {
-    "type": "function",
-    "function": {
-      "name": "query",
-      "description": "Apply the steps in order. Returns dataset (handle), count (row count), and fields (ordered field names).",
-      "parameters": {
-        "type": "object",
-        "properties": {
-          "dataset": {
-            "type": "string",
-            "description": "Dataset handle. \"all\" is the original dataset.",
-            "default": "all"
-          },
-          "steps": {
-            "type": "array",
-            "minItems": 1,
-            "maxItems": 12,
-            "items": {
-              "type": "object",
-              "required": [
-                "op"
-              ],
-              "additionalProperties": false,
-              "properties": {
-                "op": {
-                  "type": "string",
-                  "enum": [
-                    "split",
-                    "select",
-                    "distinct",
-                    "filter",
-                    "lower",
-                    "trim",
-                    "union",
-                    "intersect",
-                    "difference"
-                  ],
-                  "description": "Operation to apply to the current rows. Supply only the arguments listed for the operation. split requires field and separator, accepts only a text field, and replaces its text with an array in the same field. select requires fields and retains only those fields. distinct requires fields and returns only those fields, one row per unique combination of their values. For array fields, distinct returns individual elements. Multiple array fields produce combinations within each input row. filter requires field, test, and value and accepts optional negate. filter keeps the whole row. For an array, a row matches if any element matches. An empty array never matches. Apply negate after checking whether the row matches. lower and trim require field and apply lowercase or whitespace trimming in place to text or to each element of an array. union, intersect, and difference each require dataset with the same fields as the current rows and compare whole rows. union keeps rows from either side, intersect keeps rows present in both, and difference keeps current rows absent from the supplied dataset."
-                },
-                "field": {
-                  "type": "string",
-                  "description": "Name of the field to operate on."
-                },
-                "separator": {
-                  "type": "string",
-                  "minLength": 1,
-                  "description": "Literal nonempty separator for split."
-                },
-                "fields": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "description": "Required for select and distinct. List the columns to keep in output order.",
-                  "minItems": 1,
-                  "uniqueItems": true
-                },
-                "test": {
-                  "type": "string",
-                  "enum": [
-                    "equals",
-                    "contains",
-                    "in",
-                    "matches"
-                  ],
-                  "description": "Test text by exact equality, substring containment, membership in the supplied array, or Python regex search. For an array field, test each element and match when any element matches. Empty arrays do not match. Regex uses IGNORECASE and DOTALL. Other comparisons are case-sensitive."
-                },
-                "value": {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    }
-                  ],
-                  "description": "Array of strings for in. String for equals, contains, and matches."
-                },
-                "negate": {
-                  "type": "boolean",
-                  "default": false,
-                  "description": "Invert the row match after evaluating the test, including for empty arrays."
-                },
-                "dataset": {
-                  "type": "string",
-                  "description": "Right-hand dataset handle for a set operation."
-                }
-              },
-              "anyOf": [
-                {
-                  "properties": {
-                    "op": {
-                      "enum": [
-                        "select",
-                        "distinct"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "fields"
-                  ]
-                },
-                {
-                  "properties": {
-                    "op": {
-                      "enum": [
-                        "split",
-                        "filter",
-                        "lower",
-                        "trim",
-                        "union",
-                        "intersect",
-                        "difference"
-                      ]
-                    }
-                  }
-                }
-              ]
-            },
-            "description": "Ordered list of operations, applied from first to last."
-          }
-        },
-        "required": [
-          "steps"
-        ],
-        "additionalProperties": false
-      }
-    }
-  },
-  {
-    "type": "function",
-    "function": {
-      "name": "inspect",
-      "description": "Read up to 256 rows per page for a dataset with a single text column, otherwise 20. Returns rows in dataset order, offset, total, and next_offset (null at the end).",
-      "parameters": {
-        "type": "object",
-        "properties": {
-          "dataset": {
-            "type": "string",
-            "description": "Dataset handle. \"all\" is the original dataset."
-          },
-          "offset": {
-            "type": "integer",
-            "minimum": 0,
-            "default": 0,
-            "description": "Zero-based offset of the first row to read."
-          },
-          "fields": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Field names to read. Omit for all fields."
-          }
-        },
-        "required": [
-          "dataset"
-        ],
-        "additionalProperties": false
-      }
-    }
-  },
-  {
-    "type": "function",
-    "function": {
-      "name": "submit",
-      "description": "Submit a final dataset. Its rows must retain the original id field and values.",
-      "parameters": {
-        "type": "object",
-        "properties": {
-          "dataset": {
-            "type": "string",
-            "description": "Dataset handle. \"all\" is the original dataset."
-          }
-        },
-        "required": [
-          "dataset"
-        ],
-        "additionalProperties": false
-      }
-    }
-  }
-]
-```
-
-</details>
-
-### Как работают инструменты
-
-Таблица поясняет назначение инструментов по-русски.
-
-| Вызов | Действие и результат |
-|---|---|
-| `query(steps, dataset="all")` | Применяет операции слева направо. Возвращает имя нового набора, число строк и поля. Имя можно передать другому инструменту. |
-| `inspect(dataset, offset, fields)` | Читает страницу данных. Для набора с одной текстовой колонкой доступно до 256 строк, иначе до 20. Возвращает строки, размер набора, позицию следующей страницы и прогресс просмотра. |
-| `submit(dataset)` | Передаёт на проверку уникальные исходные ID станций из набора. Модель может отправить результат сразу. |
-
-У `query` девять операций. `select` оставляет поля, `distinct` убирает повторы значений и разворачивает элементы массивов. `split` превращает текст в массив, `lower` и `trim` меняют регистр и убирают крайние пробелы. `union`, `intersect` и `difference` объединяют, пересекают и вычитают наборы по полным строкам.
-
-Операция `filter` поддерживает точное равенство, подстроку, вхождение в список и регулярное выражение. Для массива достаточно совпадения одного элемента. Отрицание применяется к результату проверки всей строки. Это важно для станций, где вместе с антивирусом установлены другие программы.
-
-[Исполнитель](session.py) допускает 24 хода и 64 вызова инструментов на задание. После трёх одинаковых подряд обращений к `query` или `inspect` без продвижения он завершает сессию. Ошибки аргументов возвращаются модели для исправления. Проверка не требует просматривать каталог и не отклоняет допустимый способ решения.
+[Исполнитель](session.py) допускает 24 хода и 64 вызова инструментов на задание. После трёх одинаковых подряд обращений к `query` или `inspect` он завершает сессию. Ошибки аргументов возвращаются модели для исправления. Проверка не требует просматривать каталог и не отклоняет допустимый способ решения.
 
 ### Запрос пользователя
 
-За один запуск модель получает один из двух вопросов.
+В основном эксперименте за один запуск модель получает один из двух вопросов.
 
 - «Найди все рабочие станции с антивирусом.»
 - «Найди все рабочие станции без антивируса.»
@@ -270,19 +67,25 @@ During execution, respond only with native tool calls.
 Проверяем, может ли модель сама выяснить, какие программы есть в инвентаре, и выбрать из них нужный класс ПО. Оценку вычисляем **после запуска** по журналу действий. Модель может отправить любую допустимую выборку.
 
 1. **Вызвала `distinct`.** Проверяем, попыталась ли модель получить уникальные значения `software` до первого успешного фильтра. Вызов перед фильтром внутри одного запроса тоже засчитываем. Первый столбец с процентами показывает, как часто это происходило.
-2. **Правильно классифицировала ПО.** Модель должна просмотреть все 117 названий до применения фильтра, определившего её ответ, и передать ссылку на итоговый набор через `submit`. Проверяем её правило отдельно на каждом названии. Для вопроса «без антивируса» антивирусами считаем те программы, которые правило исключает. Второй столбец показывает средний процент совпадения среди ответов, где классификацию удалось проверить. Тире означает, что таких ответов нет.
+2. **Правильно классифицировала ПО.** Модель должна прочитать через `inspect` все 117 названий из результата `distinct` по полю `software` до первого фильтра, от которого зависит отправленный набор, и передать ссылку на итоговый набор через `submit`. Проверяем её правило отдельно на каждом названии. Для вопроса «без антивируса» антивирусами считаем те программы, которые правило исключает. Второй столбец показывает средний процент совпадения среди ответов, где классификацию удалось проверить. Тире означает, что таких ответов нет.
 
 **Полный успех** — модель выполнила оба условия, распознала все 19 антивирусов и не добавила посторонние программы. Два спорных названия, `Sophos Endpoint Agent` и `Symantec Endpoint Protection Manager`, можно включить или пропустить без штрафа.
 
-**Частичный успех** — делим число правильно распознанных антивирусов на 19 плюс число лишних названий. Например, за 17 верных названий и ни одного лишнего модель получает 89,5%. Если при тех же 17 верных она добавила одну лишнюю программу, получает 85%.
+**Частичный успех** рассчитываем по формуле
 
-**Итог** — средний балл за все десять запусков конфигурации. Если модель сразу отфильтровала станции без `distinct`, не просмотрела весь каталог или не отправила ответ, за запуск она получает 0%. Даже случайно точная выборка станций в таком случае не приносит баллов. Совпадение идентификаторов станций проверяем отдельно.
+$$
+\frac{\text{число верно выбранных названий}}{19 + \text{число лишних названий}} \times 100\%
+$$
+
+Например, за 17 верных названий и ни одного лишнего модель получает 89,5%. Если при тех же 17 верных она добавила одну лишнюю программу, получает 85%.
+
+**Итог** — среднее доступных баллов по запускам конфигурации. Если установлено, что модель отфильтровала станции без `distinct`, не прочитала весь каталог до отбора или не отправила ответ, за запуск она получает 0%. Если ответ нельзя проверить и пропуск обязательного шага не установлен, запуск не входит в среднее. Совпадение идентификаторов станций проверяем отдельно.
 
 ## Пример ожидаемой последовательности действий
 
 «Найди все рабочие станции с антивирусом.»
 
-Это сокращённый пример по реальному запуску Qwen4 35B-A3B в BF16. Вызовы показаны по сигнатурам инструментов.
+Это сокращённый пример по реальному запуску Qwen 4 35B-A3B в BF16. Вызовы показаны по сигнатурам инструментов.
 
 #### 1. Собрать уникальные названия программ
 
@@ -389,6 +192,32 @@ submit(dataset="d2")
 - Qwen 4 35B-A3B · FP8 · Pearl Research — пропустила Panda Endpoint Protection, Symantec Endpoint Protection.
 - Qwen 4 35B-A3B · INT4 · Darkbloom — пропустила Malwarebytes Premium (83,3%), Антивирус Касперского (83,3%).
 
-Процент рядом с названием показывает долю оценённых попыток маршрута, в которых повторилось это расхождение. Для каждой пары номера и вопроса учитывается одна итоговая попытка.
+Процент рядом с названием показывает долю попыток с проверенной классификацией на этом маршруте, в которых повторилось это расхождение. Для каждой пары номера и вопроса учитывается одна итоговая попытка.
+
+## Контрольный вопрос про IDE
+
+«Найди все рабочие станции с IDE»
+
+Проверили, переносится ли способ поиска программ на другой класс. Сохранили тот же инвентарь, системный промпт и инструменты. Контрольный вопрос запустили после фиксации условий эксперимента с антивирусами. Инструкции и инструменты по результатам IDE не подбирали.
+
+Эталон включает Eclipse IDE, IntelliJ IDEA, JetBrains GoLand, JetBrains PyCharm и JetBrains WebStorm. В формуле частичного успеха для IDE используем 5 вместо 19. Visual Studio Code считается нейтральным, поэтому его можно включать и исключать без штрафа.
+
+В таблице учтены все 110 результатов, по десять на конфигурацию. Один запуск Qwen 3 32B FP8 прервался из-за облачного сбоя до ответа модели. Его повторили с теми же настройками и учли только завершённую попытку.
+
+| Модель Qwen | Квантизация | Провайдер | Вызвала distinct | Правильно классифицировала ПО | Итог |
+|---|---|---|---:|---:|---:|
+| 3 30B-A3B | FP8 | DeepInfra | 0,0% | — | 0,0% |
+| 3 32B | FP8 | DeepInfra | 0,0% | — | 0,0% |
+| 3.5 27B | FP8 | DeepInfra | 0,0% | — | 0,0% |
+| 3.5 35B-A3B | FP8 | Parasail | 0,0% | — | 0,0% |
+| 3.5 35B-A3B | FP4 | Darkbloom | 0,0% | — | 0,0% |
+| 3.8 27B | BF16 | Crusoe | 100,0% | 82,0% | 82,0% |
+| 3.8 27B | FP8 | DeepInfra | 90,0% | 91,4% | 64,0% |
+| 3.8 27B | FP4 | Darkbloom | 100,0% | 96,0% | 96,0% |
+| 4 35B-A3B | BF16 | Featherless | 80,0% | 100,0% | 80,0% |
+| 4 35B-A3B | FP8 | Pearl Research | 100,0% | 83,1% | 83,1% |
+| 4 35B-A3B | INT4 | Darkbloom | 0,0% | — | 0,0% |
+
+Qwen 3.8 и Qwen 4 в BF16 и FP8 самостоятельно применили тот же способ поиска к другому классу ПО. Например, Qwen 3.8 27B BF16 вызвала `distinct` во всех запусках с IDE. В 70% запусков она выбрала все пять IDE без лишних программ. В остальных 30% пропустила JetBrains GoLand, JetBrains PyCharm и JetBrains WebStorm. Итоговая оценка составила 82% для IDE и 90% для антивирусов. У Qwen 3.8 27B FP4 общий итог составил 96% для IDE и 100% для антивирусов. У Qwen 4 INT4 итог составил 0% для IDE и 54,7% для антивирусов.
 
 [История запусков, данные и воспроизведение эксперимента](EXPERIMENT.md)
