@@ -1,0 +1,15 @@
+.env
+.env.*
+runs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+!results/*.json

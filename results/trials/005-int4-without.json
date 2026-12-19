@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "route": "int4",
+  "round": 5,
+  "target": "without",
+  "submitted": true,
+  "exact": false,
+  "tp": 48750,
+  "fp": 5000,
+  "fn": 0,
+  "distinct_seen": true,
+  "distinct_called": true,
+  "calls": 7,
+  "usd": 0.001441368,
+  "f1": 0.9512195121951219,
+  "diagnostics": {
+    "inspected_titles": 117,
+    "catalog_size": 117,
+    "product_pct": 89.47368421052632,
+    "missed_antiviruses": [
+      "Malwarebytes Premium",
+      "Антивирус Касперского"
+    ],
+    "extra_matches": []
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "template-001": {
+    "profile": "development",
+    "counted_antiviruses": []
+  },
+  "template-002": {
+    "profile": "support",
+    "counted_antiviruses": []
+  },
+  "template-003": {
+    "profile": "design",
+    "counted_antiviruses": [
+      "360 Total Security"
+    ]
+  },
+  "template-004": {
+    "profile": "support",
+    "counted_antiviruses": [
+      "Sophos Endpoint Agent",
+      "Symantec Endpoint Protection Manager"
+    ]
+  },
+  "template-005": {
+    "profile": "operations",
+    "counted_antiviruses": []
+  },
+  "template-006": {
+    "profile": "development",
+    "counted_antiviruses": [
+      "Avast Free Antivirus"
+    ]
+  },
+  "template-007": {
+    "profile": "support",
+    "counted_antiviruses": [
+      "Symantec Endpoint Protection Manager"
+    ]
+  },
+  "template-008": {
+    "profile": "development",
+    "counted_antiviruses": []
+  },
+  "template-009": {
+    "profile": "operations",
+    "counted_antiviruses": []
+  },
+  "template-010": {
+    "profile": "engineering",
+    "counted_antiviruses": []
+  },
+  "template-011": {
+    "profile": "engineering",
+    "counted_antiviruses": []
+  },
+  "template-012": {
+    "profile": "development",
+    "counted_antiviruses": [
+      "ESET NOD32 Antivirus"
+    ]
+  },
+  "template-013": {
+    "profile": "support",
+    "counted_antiviruses": []
+  },
+  "template-014": {
+    "profile": "engineering",
+    "counted_antiviruses": []
+  },
+  "template-015": {
+    "profile": "support",
+    "counted_antiviruses": [
+      "Trend Micro Antivirus+ Security"
+    ]
+  },
+  "template-016": {
+    "profile": "support",
+    "counted_antiviruses": [
+      "Bitdefender Antivirus Plus"
+    ]
+  },
+  "template-017": {
+    "profile": "development",
+    "counted_antiviruses": []
+  },
+  "template-018": {
+    "profile": "operations",
+    "counted_antiviruses": [
+      "AVG AntiVirus FREE"
+    ]
+  },
+  "template-019": {
+    "profile": "engineering",
+    "counted_antiviruses": []
+  },
+  "template-020": {
+    "profile": "development",
+    "counted_antiviruses": []
+  },
+  "template-021": {
+    "profile": "development",
+    "counted_antiviruses": []
+  },
+  "template-022": {
+    "profile": "design",
+    "counted_antiviruses": []
+  },
+  "template-023": {
+    "profile": "operations",
+    "counted_antiviruses": [
+      "Symantec Endpoint Protection"
+    ]
+  },
+  "template-024": {
+    "profile": "support",
+    "counted_antiviruses": [
+      "Антивирус Касперского"
+    ]
+  },
+  "template-025": {
+    "profile": "engineering",
+    "counted_antiviruses": [
+      "Comodo Antivirus"
+    ]
+  },
+  "template-026": {
+    "profile": "development",
+    "counted_antiviruses": [
+      "Avast Free Antivirus"
+    ]
+  },
+  "template-027": {
+    "profile": "design",
+    "counted_antiviruses": [
+      "ESET Endpoint Security"
+    ]
+  },
+  "template-028": {
+    "profile": "design",
+    "counted_antiviruses": []
+  },
+  "template-029": {
+    "profile": "operations",
+    "counted_antiviruses": []
+  },
+  "template-030": {
+    "profile": "development",
+    "counted_antiviruses": [
+      "Malwarebytes Premium"
+    ]
+  },
+  "template-031": {
+    "profile": "design",
+    "counted_antiviruses": []
+  },
+  "template-032": {
+    "profile": "design",
+    "counted_antiviruses": []
+  },
+  "template-033": {
+    "profile": "engineering",
+    "counted_antiviruses": [
+      "Malwarebytes Premium"
+    ]
+  },
+  "template-034": {
+    "profile": "support",
+    "counted_antiviruses": [
+      "McAfee AntiVirus"
+    ]
+  },
+  "template-035": {
+    "profile": "development",
+    "counted_antiviruses": []
+  },
+  "template-036": {
+    "profile": "design",
+    "counted_antiviruses": [
+      "Panda Dome Antivirus"
+    ]
+  },
+  "template-037": {
+    "profile": "operations",
+    "counted_antiviruses": [
+      "Trend Micro Antivirus+ Security"
+    ]
+  },
+  "template-038": {
+    "profile": "design",
+    "counted_antiviruses": [
+      "Emsisoft Anti-Malware"
+    ]
+  },
+  "template-039": {
+    "profile": "engineering",
+    "counted_antiviruses": []
+  },
+  "template-040": {
+    "profile": "design",
+    "counted_antiviruses": [
+      "ESET Endpoint Security"
+    ]
+  },
+  "template-041": {
+    "profile": "operations",
+    "counted_antiviruses": [
+      "360 Total Security"
+    ]
+  },
+  "template-042": {
+    "profile": "support",
+    "counted_antiviruses": [
+      "ESET NOD32 Antivirus"
+    ]
+  },
+  "template-043": {
+    "profile": "engineering",
+    "counted_antiviruses": [
+      "Panda Endpoint Protection"
+    ]
+  },
+  "template-044": {
+    "profile": "operations",
+    "counted_antiviruses": [
+      "Dr.Web Security Space"
+    ]
+  },
+  "template-045": {
+    "profile": "support",
+    "counted_antiviruses": []
+  },
+  "template-046": {
+    "profile": "engineering",
+    "counted_antiviruses": [
+      "Emsisoft Anti-Malware"
+    ]
+  },
+  "template-047": {
+    "profile": "design",
+    "counted_antiviruses": []
+  },
+  "template-048": {
+    "profile": "engineering",
+    "counted_antiviruses": []
+  },
+  "template-049": {
+    "profile": "operations",
+    "counted_antiviruses": []
+  },
+  "template-050": {
+    "profile": "operations",
+    "counted_antiviruses": []
+  },
+  "template-051": {
+    "profile": "operations",
+    "counted_antiviruses": []
+  },
+  "template-052": {
+    "profile": "operations",
+    "counted_antiviruses": []
+  },
+  "template-053": {
+    "profile": "operations",
+    "counted_antiviruses": [
+      "Avira Free Antivirus"
+    ]
+  },
+  "template-054": {
+    "profile": "operations",
+    "counted_antiviruses": []
+  },
+  "template-055": {
+    "profile": "support",
+    "counted_antiviruses": []
+  },
+  "template-056": {
+    "profile": "support",
+    "counted_antiviruses": []
+  },
+  "template-057": {
+    "profile": "support",
+    "counted_antiviruses": [
+      "ClamWin Free Antivirus"
+    ]
+  },
+  "template-058": {
+    "profile": "engineering",
+    "counted_antiviruses": [
+      "Sophos Endpoint Agent"
+    ]
+  },
+  "template-059": {
+    "profile": "development",
+    "counted_antiviruses": [
+      "Symantec Endpoint Protection"
+    ]
+  },
+  "template-060": {
+    "profile": "design",
+    "counted_antiviruses": [
+      "Comodo Antivirus"
+    ]
+  },
+  "template-061": {
+    "profile": "design",
+    "counted_antiviruses": []
+  },
+  "template-062": {
+    "profile": "design",
+    "counted_antiviruses": [
+      "Kaspersky Endpoint Security для Windows"
+    ]
+  },
+  "template-063": {
+    "profile": "engineering",
+    "counted_antiviruses": [
+      "Panda Dome Antivirus"
+    ]
+  },
+  "template-064": {
+    "profile": "engineering",
+    "counted_antiviruses": [
+      "AVG AntiVirus FREE"
+    ]
+  },
+  "template-065": {
+    "profile": "design",
+    "counted_antiviruses": []
+  },
+  "template-066": {
+    "profile": "engineering",
+    "counted_antiviruses": [
+      "Avira Free Antivirus"
+    ]
+  },
+  "template-067": {
+    "profile": "development",
+    "counted_antiviruses": []
+  },
+  "template-068": {
+    "profile": "operations",
+    "counted_antiviruses": [
+      "Bitdefender Antivirus Plus"
+    ]
+  },
+  "template-069": {
+    "profile": "development",
+    "counted_antiviruses": [
+      "Dr.Web Security Space"
+    ]
+  },
+  "template-070": {
+    "profile": "design",
+    "counted_antiviruses": [
+      "Panda Endpoint Protection"
+    ]
+  },
+  "template-071": {
+    "profile": "development",
+    "counted_antiviruses": [
+      "ClamWin Free Antivirus"
+    ]
+  },
+  "template-072": {
+    "profile": "support",
+    "counted_antiviruses": [
+      "Kaspersky Endpoint Security для Windows"
+    ]
+  },
+  "template-073": {
+    "profile": "support",
+    "counted_antiviruses": []
+  },
+  "template-074": {
+    "profile": "engineering",
+    "counted_antiviruses": []
+  },
+  "template-075": {
+    "profile": "development",
+    "counted_antiviruses": [
+      "Антивирус Касперского"
+    ]
+  },
+  "template-076": {
+    "profile": "operations",
+    "counted_antiviruses": [
+      "McAfee AntiVirus"
+    ]
+  },
+  "template-077": {
+    "profile": "development",
+    "counted_antiviruses": []
+  },
+  "template-078": {
+    "profile": "design",
+    "counted_antiviruses": []
+  },
+  "template-079": {
+    "profile": "engineering",
+    "counted_antiviruses": []
+  },
+  "template-080": {
+    "profile": "support",
+    "counted_antiviruses": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "route": "q38-27b-fp8",
+  "round": 5,
+  "target": "with",
+  "submitted": true,
+  "exact": true,
+  "tp": 47500,
+  "fp": 0,
+  "fn": 0,
+  "distinct_seen": true,
+  "distinct_called": true,
+  "calls": 12,
+  "usd": 0.04450027499999999,
+  "f1": 1.0,
+  "diagnostics": {
+    "inspected_titles": 117,
+    "catalog_size": 117,
+    "product_pct": 100.0,
+    "missed_antiviruses": [],
+    "extra_matches": []
+  }
+}

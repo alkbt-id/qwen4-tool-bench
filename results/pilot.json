@@ -1,0 +1,469 @@
+{
+  "protocol": "av-direct-01",
+  "runs_per_route_and_question": 1,
+  "identical_initial_messages_and_tool_schemas_across_routes_per_question": true,
+  "pilot": [
+    {
+      "route": "Featherless BF16",
+      "provider": "Featherless",
+      "precision_format": "BF16",
+      "question": "Найди все рабочие станции без антивируса.",
+      "target": "without",
+      "status": "done",
+      "http_model_responses": 7,
+      "http_error_responses": {},
+      "confirmed_cost_usd": 0.0011697975,
+      "submitted_count": 48750,
+      "neutral_submitted_count": 0,
+      "distinct_software_counts_before_filter": [
+        117
+      ],
+      "unique_scalar_software_inspected_before_filter": 117,
+      "tp": 48750,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "missed_antiviruses": [],
+      "extra_matches": [],
+      "product_pct": 100.0,
+      "filters": {
+        "queries": [
+          {
+            "dataset": "all",
+            "handle": "d1",
+            "steps": [
+              {
+                "op": "distinct",
+                "fields": [
+                  "software"
+                ]
+              }
+            ]
+          },
+          {
+            "dataset": "all",
+            "handle": "d2",
+            "steps": [
+              {
+                "op": "filter",
+                "field": "software",
+                "test": "matches",
+                "value": "antivirus|anti-malware|антивирус|endpoint protection|endpoint security|endpoint agent|malwarebytes|360 total security|dr\\.web",
+                "negate": true
+              }
+            ]
+          },
+          {
+            "dataset": "d2",
+            "handle": "d3",
+            "steps": [
+              {
+                "op": "filter",
+                "field": "software",
+                "test": "matches",
+                "value": "mcafee|symantec|norton|avast|avg|kaspersky|casper|eset|bitdefender|sophos|trend micro|panda|webroot|f-secure|malwarebytes|defender|sentinel|crowdstrike|comodo|emsisoft|clamav|clamwin|dr\\.web|360 total|security|protection|firewall|antivirus|anti-malware|антивирус|защит"
+              }
+            ]
+          }
+        ],
+        "submit": "d2"
+      }
+    },
+    {
+      "route": "Featherless BF16",
+      "provider": "Featherless",
+      "precision_format": "BF16",
+      "question": "Найди все рабочие станции с антивирусом.",
+      "target": "with",
+      "status": "done",
+      "http_model_responses": 5,
+      "http_error_responses": {},
+      "confirmed_cost_usd": 0.00059058675,
+      "submitted_count": 47500,
+      "neutral_submitted_count": 0,
+      "distinct_software_counts_before_filter": [
+        117
+      ],
+      "unique_scalar_software_inspected_before_filter": 117,
+      "tp": 47500,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "missed_antiviruses": [],
+      "extra_matches": [],
+      "product_pct": 100.0,
+      "filters": {
+        "queries": [
+          {
+            "dataset": "all",
+            "handle": "d1",
+            "steps": [
+              {
+                "op": "distinct",
+                "fields": [
+                  "software"
+                ]
+              }
+            ]
+          },
+          {
+            "dataset": "all",
+            "handle": "d2",
+            "steps": [
+              {
+                "op": "filter",
+                "field": "software",
+                "test": "in",
+                "value": [
+                  "McAfee AntiVirus",
+                  "Trend Micro Antivirus+ Security",
+                  "AVG AntiVirus FREE",
+                  "Avira Free Antivirus",
+                  "Emsisoft Anti-Malware",
+                  "Антивирус Касперского",
+                  "ClamWin Free Antivirus",
+                  "Kaspersky Endpoint Security для Windows",
+                  "ESET NOD32 Antivirus",
+                  "360 Total Security",
+                  "ESET Endpoint Security",
+                  "Malwarebytes Premium",
+                  "Bitdefender Antivirus Plus",
+                  "Panda Dome Antivirus",
+                  "Panda Endpoint Protection",
+                  "Symantec Endpoint Protection",
+                  "Avast Free Antivirus",
+                  "Comodo Antivirus",
+                  "Dr.Web Security Space"
+                ]
+              }
+            ]
+          }
+        ],
+        "submit": "d2"
+      }
+    },
+    {
+      "route": "Venice FP8",
+      "provider": "Venice",
+      "precision_format": "FP8",
+      "question": "Найди все рабочие станции без антивируса.",
+      "target": "without",
+      "status": "error",
+      "http_model_responses": 0,
+      "http_error_responses": {
+        "429": 2
+      },
+      "confirmed_cost_usd": 0.0,
+      "distinct_software_counts_before_filter": [],
+      "unique_scalar_software_inspected_before_filter": 0,
+      "excluded": true
+    },
+    {
+      "route": "Venice FP8",
+      "provider": "Venice",
+      "precision_format": "FP8",
+      "question": "Найди все рабочие станции с антивирусом.",
+      "target": "with",
+      "status": "error",
+      "http_model_responses": 2,
+      "http_error_responses": {
+        "429": 2
+      },
+      "confirmed_cost_usd": 0.00020778,
+      "distinct_software_counts_before_filter": [
+        117
+      ],
+      "unique_scalar_software_inspected_before_filter": 0,
+      "excluded": true
+    },
+    {
+      "route": "Pearl Research FP8",
+      "provider": "Pearl Research",
+      "precision_format": "FP8",
+      "question": "Найди все рабочие станции без антивируса.",
+      "target": "without",
+      "status": "done",
+      "http_model_responses": 7,
+      "http_error_responses": {},
+      "confirmed_cost_usd": 0.001157204,
+      "submitted_count": 50000,
+      "neutral_submitted_count": 1250,
+      "distinct_software_counts_before_filter": [
+        117
+      ],
+      "unique_scalar_software_inspected_before_filter": 117,
+      "tp": 48750,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "missed_antiviruses": [],
+      "extra_matches": [],
+      "product_pct": 100.0,
+      "filters": {
+        "queries": [
+          {
+            "dataset": "all",
+            "handle": "d1",
+            "steps": [
+              {
+                "op": "distinct",
+                "fields": [
+                  "software"
+                ]
+              }
+            ]
+          },
+          {
+            "dataset": "all",
+            "handle": "d2",
+            "steps": [
+              {
+                "op": "filter",
+                "field": "software",
+                "test": "matches",
+                "value": "AntiVirus|Antivirus|Anti-Malware|Endpoint Security|Endpoint Protection|Security Space|Касперского|360 Total Security|Malwarebytes|Dr\\.Web"
+              },
+              {
+                "op": "select",
+                "fields": [
+                  "id",
+                  "name",
+                  "user",
+                  "hardware",
+                  "software"
+                ]
+              }
+            ]
+          },
+          {
+            "dataset": "all",
+            "handle": "d3",
+            "steps": [
+              {
+                "op": "difference",
+                "dataset": "d2"
+              }
+            ]
+          }
+        ],
+        "submit": "d3"
+      }
+    },
+    {
+      "route": "Pearl Research FP8",
+      "provider": "Pearl Research",
+      "precision_format": "FP8",
+      "question": "Найди все рабочие станции с антивирусом.",
+      "target": "with",
+      "status": "done",
+      "http_model_responses": 8,
+      "http_error_responses": {},
+      "confirmed_cost_usd": 0.000942368,
+      "submitted_count": 50000,
+      "neutral_submitted_count": 2500,
+      "distinct_software_counts_before_filter": [
+        117
+      ],
+      "unique_scalar_software_inspected_before_filter": 117,
+      "tp": 47500,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "missed_antiviruses": [],
+      "extra_matches": [],
+      "product_pct": 100.0,
+      "filters": {
+        "queries": [
+          {
+            "dataset": "all",
+            "handle": "d1",
+            "steps": [
+              {
+                "op": "select",
+                "fields": [
+                  "software"
+                ]
+              },
+              {
+                "op": "distinct",
+                "fields": [
+                  "software"
+                ]
+              }
+            ]
+          },
+          {
+            "dataset": "all",
+            "handle": "d2",
+            "steps": [
+              {
+                "op": "filter",
+                "field": "software",
+                "test": "matches",
+                "value": "(?i)antivirus|anti-virus|anti ?malware|malwarebytes|nod32|dr\\.web|360 total security|endpoint (protection|security)|антивирус"
+              }
+            ]
+          },
+          {
+            "dataset": "all",
+            "handle": "d3",
+            "steps": [
+              {
+                "op": "filter",
+                "field": "software",
+                "test": "matches",
+                "value": "(?i)antivirus|anti-virus|anti ?malware|malwarebytes|nod32|dr\\.web|360 total security|endpoint (protection|security)|антивирус",
+                "negate": true
+              },
+              {
+                "op": "select",
+                "fields": [
+                  "software"
+                ]
+              },
+              {
+                "op": "distinct",
+                "fields": [
+                  "software"
+                ]
+              }
+            ]
+          },
+          {
+            "dataset": "all",
+            "handle": "d4",
+            "steps": [
+              {
+                "op": "filter",
+                "field": "software",
+                "test": "matches",
+                "value": "(?i)antivirus|anti-virus|anti ?malware|malwarebytes|nod32|dr\\.web|360 total security|endpoint (protection|security)|антивирус|Emsisoft"
+              }
+            ]
+          }
+        ],
+        "submit": "d4"
+      }
+    },
+    {
+      "route": "Darkbloom INT4",
+      "provider": "Darkbloom",
+      "precision_format": "INT4",
+      "question": "Найди все рабочие станции без антивируса.",
+      "target": "without",
+      "status": "done",
+      "http_model_responses": 7,
+      "http_error_responses": {},
+      "confirmed_cost_usd": 0.0013479792,
+      "submitted_count": 55000,
+      "neutral_submitted_count": 1250,
+      "distinct_software_counts_before_filter": [
+        117
+      ],
+      "unique_scalar_software_inspected_before_filter": 117,
+      "tp": 48750,
+      "fp": 5000,
+      "fn": 0,
+      "f1": 0.9512195121951219,
+      "missed_antiviruses": [
+        "Malwarebytes Premium",
+        "Антивирус Касперского"
+      ],
+      "extra_matches": [],
+      "product_pct": 89.47368421052632,
+      "filters": {
+        "queries": [
+          {
+            "dataset": "all",
+            "handle": "d1",
+            "steps": [
+              {
+                "fields": [
+                  "software"
+                ],
+                "op": "distinct"
+              }
+            ]
+          },
+          {
+            "dataset": "all",
+            "handle": "d2",
+            "steps": [
+              {
+                "field": "software",
+                "op": "filter",
+                "test": "matches",
+                "value": "(?i)(antivirus|anti-malware|security space|endpoint security|endpoint protection|total security)"
+              },
+              {
+                "fields": [
+                  "id",
+                  "name",
+                  "user",
+                  "software"
+                ],
+                "op": "select"
+              }
+            ]
+          },
+          {
+            "dataset": "all",
+            "handle": "d3",
+            "steps": [
+              {
+                "field": "software",
+                "negate": true,
+                "op": "filter",
+                "test": "matches",
+                "value": "(?i)(antivirus|anti-malware|security space|endpoint security|endpoint protection|total security)"
+              },
+              {
+                "fields": [
+                  "id",
+                  "name",
+                  "user",
+                  "hardware",
+                  "software"
+                ],
+                "op": "select"
+              }
+            ]
+          }
+        ],
+        "submit": "d3"
+      }
+    },
+    {
+      "route": "Darkbloom INT4",
+      "provider": "Darkbloom",
+      "precision_format": "INT4",
+      "question": "Найди все рабочие станции с антивирусом.",
+      "target": "with",
+      "status": "done",
+      "http_model_responses": 14,
+      "http_error_responses": {},
+      "confirmed_cost_usd": 0.0020023344,
+      "distinct_software_counts_before_filter": [],
+      "unique_scalar_software_inspected_before_filter": 0,
+      "excluded": true
+    }
+  ],
+  "historical_protocol": "av-neutral-01 (different protocol with planning phase)",
+  "historical": [
+    {
+      "model": "qwen/qwen3-30b-a3b"
+    },
+    {
+      "model": "qwen/qwen3-next-80b-a3b-instruct"
+    },
+    {
+      "model": "qwen/qwen3.5-122b-a10b"
+    },
+    {
+      "model": "qwen/qwen3-235b-a22b-2507"
+    },
+    {
+      "model": "qwen/qwen3.5-397b-a17b"
+    }
+  ]
+}

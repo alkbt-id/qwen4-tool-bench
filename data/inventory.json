@@ -1,0 +1,834 @@
+[
+  {
+    "id": "template-001",
+    "hardware": [
+      "AMD Ryzen 5 7600",
+      "32 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "pgAdmin 4\nSumatraPDF\nPostman\nPuTTY\nJetBrains GoLand\nNode.js\nPostgreSQL\nMozilla Firefox\nMozilla Thunderbird\nAvira Phantom VPN\nPDF24 Creator\nWinSCP\nJetBrains WebStorm\n7-Zip\nOpenJDK\nGit\nRedis Insight\nVLC media player\nJetBrains PyCharm\nWireshark\nDBeaver\nPython 3.12\nNotepad++\nZoom Workplace\nDocker Desktop"
+  },
+  {
+    "id": "template-002",
+    "hardware": [
+      "AMD Ryzen 5 5600G",
+      "32 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "OpenVPN Connect\nPanda Systems Management\nPDF24 Creator\nTeamViewer\nWireshark\nZabbix Agent 2\nSumatraPDF\nRealVNC Viewer\nMozilla Thunderbird\nAnyDesk\nNotepad++\nmRemoteNG\nRestic\nTightVNC"
+  },
+  {
+    "id": "template-003",
+    "hardware": [
+      "AMD Ryzen 7 7700",
+      "64 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE",
+      "NVIDIA RTX A2000"
+    ],
+    "software": "360 Total Security\nAdobe InDesign\nXnView MP\nMozilla Firefox\nAffinity Photo 2\nPDF24 Creator\nSumatraPDF\nAdobe Acrobat Reader\nAvast Secure Browser\nFontBase\nKrita\nIrfanView"
+  },
+  {
+    "id": "template-004",
+    "hardware": [
+      "AMD Ryzen 7 5700X",
+      "16 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "CrystalDiskInfo\nNmap\nHWiNFO64\nMozilla Thunderbird\nRealVNC Viewer\nVLC media player\nZoom Workplace\nSumatraPDF\nPDF24 Creator\nNotepad++\nmRemoteNG\nTeamViewer\nSophos Endpoint Agent\nAnyDesk\nZabbix Agent 2\nOpenVPN Connect\nWireshark\nTightVNC\nProcess Hacker\n7-Zip\nMozilla Firefox\nRestic\nSymantec Endpoint Protection Manager\nFileZilla Client\nPuTTY"
+  },
+  {
+    "id": "template-005",
+    "hardware": [
+      "AMD Ryzen 7 5700X",
+      "64 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "Adobe Acrobat Reader\nTrello\nBox Drive\nMozilla Thunderbird\nIrfanView\nSlack\nNotepad++\nXnView MP\nABBYY FineReader PDF\nONLYOFFICE Desktop Editors\nDocuWare Desktop Apps"
+  },
+  {
+    "id": "template-006",
+    "hardware": [
+      "Intel Core i5-12400",
+      "32 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "Avast Free Antivirus\nPython 3.12\nWinSCP\nPDF24 Creator\nSophos Connect\nJetBrains WebStorm\nDocker Desktop\nOpenJDK\nSumatraPDF\npgAdmin 4\nNode.js\nPostgreSQL\nJetBrains PyCharm\nVLC media player\nGit\nRedis Insight\nZoom Workplace\nPostman\nMozilla Firefox\nPuTTY\n7-Zip"
+  },
+  {
+    "id": "template-007",
+    "hardware": [
+      "AMD Ryzen 7 5700X",
+      "32 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "CrystalDiskInfo\nNmap\nHWiNFO64\nMozilla Thunderbird\nRealVNC Viewer\nVLC media player\nZoom Workplace\nSumatraPDF\nPDF24 Creator\nNotepad++\nmRemoteNG\nTeamViewer\nAnyDesk\nZabbix Agent 2\nOpenVPN Connect\nWireshark\nTightVNC\nProcess Hacker\n7-Zip\nMozilla Firefox\nRestic\nSymantec Endpoint Protection Manager\nFileZilla Client\nPuTTY"
+  },
+  {
+    "id": "template-008",
+    "hardware": [
+      "Intel Core i5-12400",
+      "32 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "Git\nOpenJDK\n7-Zip\nDocker Desktop\nVLC media player\nPuTTY\nJetBrains WebStorm\nPDF24 Creator\npgAdmin 4\nNode.js\nPython 3.12\nZoom Workplace\nMozilla Thunderbird\nRedis Insight"
+  },
+  {
+    "id": "template-009",
+    "hardware": [
+      "Intel Core i5-12400",
+      "64 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "PDFsam Basic\nABBYY FineReader PDF\nZoom Workplace\nGoogle Drive\nONLYOFFICE Desktop Editors\nNotion\nPDF24 Creator\nSumatraPDF\nDropbox\nMozilla Thunderbird\nSophos Connect\nLibreOffice\nFoxit PDF Reader\nIrfanView\nMozilla Firefox\nAdobe Acrobat Reader\nXnView MP"
+  },
+  {
+    "id": "template-010",
+    "hardware": [
+      "Intel Core i5-12400",
+      "64 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet",
+      "NVIDIA RTX A2000"
+    ],
+    "software": "MeshLab\nOpenVPN Connect\nCrystalDiskInfo\nHWiNFO64\nVLC media player\nPrusaSlicer\nBitdefender VPN\nMozilla Firefox\nFreeCAD\nCloudCompare\nAutodesk DWG TrueView\nAutoCAD\nSumatraPDF\nMozilla Thunderbird\nZoom Workplace\nUltiMaker Cura\nKaspersky Password Manager\nPDF24 Creator\nWinSCP"
+  },
+  {
+    "id": "template-011",
+    "hardware": [
+      "AMD Ryzen 7 5700X",
+      "16 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet",
+      "NVIDIA RTX A2000"
+    ],
+    "software": "PDF24 Creator\nPrusaSlicer\nQGIS\nAVG Secure VPN\nOpenVPN Connect\nNotepad++\nMozilla Firefox\nUltiMaker Cura\nAutodesk Revit\nAutoCAD\nCloudCompare\nAutodesk Navisworks Manage\nKiCad\nHWiNFO64\nMeshLab\nCrystalDiskInfo\nSumatraPDF\n7-Zip"
+  },
+  {
+    "id": "template-012",
+    "hardware": [
+      "Intel Core i7-12700",
+      "64 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "pgAdmin 4\n7-Zip\nNotepad++\nJetBrains GoLand\nZoom Workplace\nPostman\nPostgreSQL\nNode.js\nWireshark\nPython 3.12\nGit\nJetBrains PyCharm\nOpenJDK\nMozilla Firefox\nPDF24 Creator\nPuTTY\nVLC media player\nSumatraPDF\nRedis Insight\nWinSCP\nDBeaver\nDocker Desktop\nMozilla Thunderbird\nJetBrains WebStorm\nESET NOD32 Antivirus"
+  },
+  {
+    "id": "template-013",
+    "hardware": [
+      "Intel Core i7-13700",
+      "64 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "Avast Secure Browser\nRealVNC Viewer\nWireshark\nAnyDesk\nZoom Workplace\nNotepad++\nZabbix Agent 2\nVLC media player\nPDF24 Creator\nCrystalDiskInfo\nTightVNC\nHWiNFO64\nmRemoteNG\nOpenVPN Connect\n7-Zip\nProcess Hacker\nFileZilla Client\nSumatraPDF\nPuTTY"
+  },
+  {
+    "id": "template-014",
+    "hardware": [
+      "AMD Ryzen 5 7600",
+      "32 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet",
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "software": "OpenVPN Connect\n7-Zip\nCloudCompare\nAutodesk DWG TrueView\nMozilla Firefox\nMeshLab\nWinSCP\nHWiNFO64\nAutoCAD\nNotepad++\nZoom Workplace\nPDF24 Creator\nPrusaSlicer\nAutodesk Fusion 360\nFreeCAD\nUltiMaker Cura\nQGIS\nMozilla Thunderbird"
+  },
+  {
+    "id": "template-015",
+    "hardware": [
+      "Intel Core i5-12400",
+      "32 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "Avast Secure Browser\nRealVNC Viewer\nWireshark\nAnyDesk\nZoom Workplace\nNotepad++\nZabbix Agent 2\nVLC media player\nPDF24 Creator\nCrystalDiskInfo\nTightVNC\nHWiNFO64\nmRemoteNG\nOpenVPN Connect\n7-Zip\nProcess Hacker\nFileZilla Client\nSumatraPDF\nPuTTY\nTrend Micro Antivirus+ Security"
+  },
+  {
+    "id": "template-016",
+    "hardware": [
+      "AMD Ryzen 5 7600",
+      "64 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "Mozilla Thunderbird\nFileZilla Client\nWireshark\nTightVNC\nNotepad++\nPuTTY\nNmap\nHWiNFO64\nBitdefender VPN\nOpenVPN Connect\nSumatraPDF\nmRemoteNG\nBitdefender Antivirus Plus\nTeamViewer\nProcess Hacker\nVLC media player\nZoom Workplace\nMozilla Firefox\n7-Zip\nKaspersky Password Manager\nCrystalDiskInfo\nRestic\nPDF24 Creator\nWinSCP\nRealVNC Viewer\nAnyDesk"
+  },
+  {
+    "id": "template-017",
+    "hardware": [
+      "Intel Core i5-13500",
+      "64 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "Python 3.12\nWinSCP\nPDF24 Creator\nSophos Connect\nJetBrains WebStorm\nDocker Desktop\nOpenJDK\nSumatraPDF\npgAdmin 4\nNode.js\nPostgreSQL\nJetBrains PyCharm\nVLC media player\nGit\nRedis Insight\nZoom Workplace\nPostman\nMozilla Firefox\nPuTTY\n7-Zip"
+  },
+  {
+    "id": "template-018",
+    "hardware": [
+      "AMD Ryzen 5 5600G",
+      "64 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "AVG AntiVirus FREE\nPDFsam Basic\nABBYY FineReader PDF\nZoom Workplace\nGoogle Drive\nONLYOFFICE Desktop Editors\nNotion\nPDF24 Creator\nSumatraPDF\nDropbox\nMozilla Thunderbird\nSophos Connect\nLibreOffice\nFoxit PDF Reader\nIrfanView\nMozilla Firefox\nAdobe Acrobat Reader\nXnView MP"
+  },
+  {
+    "id": "template-019",
+    "hardware": [
+      "Intel Core i7-13700",
+      "32 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet",
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "software": "MeshLab\nUltiMaker Cura\nHWiNFO64\nComodo Firewall\nMozilla Firefox\nMozilla Thunderbird\nZoom Workplace\nAutodesk Revit\nCloudCompare\n7-Zip\nAutodesk DWG TrueView\nQGIS\nPuTTY\nPDF24 Creator\nSumatraPDF\nAutoCAD\nKiCad\nNotepad++\nFreeCAD\nVLC media player\nAutodesk Navisworks Manage\nCrystalDiskInfo\nPrusaSlicer"
+  },
+  {
+    "id": "template-020",
+    "hardware": [
+      "AMD Ryzen 5 7600",
+      "32 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "Redis Insight\nPython 3.12\nPostgreSQL\nMozilla Thunderbird\nJetBrains PyCharm\nDocker Desktop\nPDF24 Creator\nVLC media player\nWinSCP\nSumatraPDF\nOpenJDK\nMozilla Firefox\nWireshark\nPuTTY"
+  },
+  {
+    "id": "template-021",
+    "hardware": [
+      "AMD Ryzen 7 7700",
+      "32 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "PostgreSQL\nVLC media player\nSumatraPDF\nBitdefender VPN\n7-Zip\nNode.js\nWinSCP\nJetBrains WebStorm\nKaspersky Password Manager\nPuTTY\nGit\npgAdmin 4\nWireshark\nMozilla Firefox\nZoom Workplace\nDocker Desktop\nPython 3.12\nJetBrains PyCharm\nPDF24 Creator\nMozilla Thunderbird\nRedis Insight"
+  },
+  {
+    "id": "template-022",
+    "hardware": [
+      "AMD Ryzen 7 7700",
+      "64 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet",
+      "NVIDIA RTX A2000"
+    ],
+    "software": "Notepad++\n7-Zip\nMozilla Firefox\nIrfanView\nPureRef\nAffinity Photo 2\nInkscape\nBlender\nAdobe Illustrator\nFontBase\nAdobe Photoshop\nZoom Workplace\nFigma\nXnView MP\nOBS Studio\nVLC media player\nAdobe Bridge\nPDF24 Creator\nAdobe InDesign\nKrita"
+  },
+  {
+    "id": "template-023",
+    "hardware": [
+      "Intel Core i7-12700",
+      "32 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "Symantec Endpoint Protection\nPDF24 Creator\nXnView MP\nFoxit PDF Reader\nNotion\nBox Drive\n7-Zip\nMozilla Firefox\nPDFsam Basic\nNorton Password Manager\nJoplin\nIrfanView\nNorton Secure VPN\nVLC media player\nABBYY FineReader PDF\nAdobe Acrobat Reader\nTrello\nNotepad++\nZoom Workplace"
+  },
+  {
+    "id": "template-024",
+    "hardware": [
+      "AMD Ryzen 7 7700",
+      "32 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "Антивирус Касперского\nOpenVPN Connect\nPanda Systems Management\nPDF24 Creator\nTeamViewer\nWireshark\nZabbix Agent 2\nSumatraPDF\nRealVNC Viewer\nMozilla Thunderbird\nAnyDesk\nNotepad++\nmRemoteNG\nRestic\nTightVNC"
+  },
+  {
+    "id": "template-025",
+    "hardware": [
+      "AMD Ryzen 7 5700X",
+      "64 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE",
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "software": "OpenVPN Connect\n7-Zip\nCloudCompare\nAutodesk DWG TrueView\nMozilla Firefox\nMeshLab\nWinSCP\nHWiNFO64\nAutoCAD\nComodo Antivirus\nNotepad++\nZoom Workplace\nPDF24 Creator\nPrusaSlicer\nAutodesk Fusion 360\nFreeCAD\nUltiMaker Cura\nQGIS\nMozilla Thunderbird"
+  },
+  {
+    "id": "template-026",
+    "hardware": [
+      "AMD Ryzen 7 5700X",
+      "32 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "DBeaver\nMozilla Firefox\nVLC media player\nPostman\nJetBrains PyCharm\nOpenJDK\nWireshark\nAvast Free Antivirus\npgAdmin 4\nRedis Insight\nWinSCP\nZoom Workplace\nDocker Desktop\n7-Zip\nPDF24 Creator"
+  },
+  {
+    "id": "template-027",
+    "hardware": [
+      "Intel Core i5-13500",
+      "32 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE",
+      "NVIDIA RTX A2000"
+    ],
+    "software": "ESET Endpoint Security\nAdobe Bridge\nZoom Workplace\nFigma\nMozilla Thunderbird\nPureRef\nAdobe Acrobat Reader\nNorton Password Manager\nMozilla Firefox\nNorton Secure VPN\nBlender\nPDF24 Creator\nInkscape"
+  },
+  {
+    "id": "template-028",
+    "hardware": [
+      "AMD Ryzen 5 5600G",
+      "32 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet",
+      "NVIDIA RTX A2000"
+    ],
+    "software": "IrfanView\nZoom Workplace\nXnView MP\nMozilla Thunderbird\nOBS Studio\nBlender\nSumatraPDF\nAdobe Illustrator\nAvira Phantom VPN\nAffinity Photo 2\nVLC media player\nAdobe Acrobat Reader\nInkscape\nFontBase\nAdobe Photoshop\nPureRef"
+  },
+  {
+    "id": "template-029",
+    "hardware": [
+      "AMD Ryzen 5 7600",
+      "32 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "Box Drive\nDropbox\nABBYY FineReader PDF\nNotion\nSumatraPDF\nGoogle Drive\nAdobe Acrobat Reader\nTrello\nNotepad++\nPDF24 Creator\nLibreOffice\nXnView MP\nZoom Workplace\nComodo Firewall\nSlack\nMozilla Firefox\nDocuWare Desktop Apps\nFoxit PDF Reader\nJoplin\nMozilla Thunderbird\nONLYOFFICE Desktop Editors\nIrfanView"
+  },
+  {
+    "id": "template-030",
+    "hardware": [
+      "AMD Ryzen 5 5600G",
+      "64 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "pgAdmin 4\nSumatraPDF\nPostman\nPuTTY\nJetBrains GoLand\nNode.js\nPostgreSQL\nMozilla Firefox\nMozilla Thunderbird\nAvira Phantom VPN\nPDF24 Creator\nWinSCP\nJetBrains WebStorm\n7-Zip\nOpenJDK\nGit\nRedis Insight\nVLC media player\nJetBrains PyCharm\nWireshark\nDBeaver\nPython 3.12\nNotepad++\nZoom Workplace\nDocker Desktop\nMalwarebytes Premium"
+  },
+  {
+    "id": "template-031",
+    "hardware": [
+      "Intel Core i5-13500",
+      "32 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet",
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "software": "Adobe InDesign\nXnView MP\nMozilla Firefox\nAffinity Photo 2\nPDF24 Creator\nSumatraPDF\nAdobe Acrobat Reader\nAvast Secure Browser\nFontBase\nKrita\nIrfanView"
+  },
+  {
+    "id": "template-032",
+    "hardware": [
+      "AMD Ryzen 5 7600",
+      "64 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet",
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "software": "Adobe Bridge\nZoom Workplace\nFigma\nMozilla Thunderbird\nPureRef\nAdobe Acrobat Reader\nNorton Password Manager\nMozilla Firefox\nNorton Secure VPN\nBlender\nPDF24 Creator\nInkscape"
+  },
+  {
+    "id": "template-033",
+    "hardware": [
+      "AMD Ryzen 5 5600G",
+      "16 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE",
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "software": "Malwarebytes Premium\nMeshLab\nUltiMaker Cura\nHWiNFO64\nComodo Firewall\nMozilla Firefox\nMozilla Thunderbird\nZoom Workplace\nAutodesk Revit\nCloudCompare\n7-Zip\nAutodesk DWG TrueView\nQGIS\nPuTTY\nPDF24 Creator\nSumatraPDF\nAutoCAD\nKiCad\nNotepad++\nFreeCAD\nVLC media player\nAutodesk Navisworks Manage\nCrystalDiskInfo\nPrusaSlicer"
+  },
+  {
+    "id": "template-034",
+    "hardware": [
+      "Intel Core i5-12400",
+      "16 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "WinSCP\nRealVNC Viewer\nPDF24 Creator\nCrystalDiskInfo\nTightVNC\nVLC media player\nFileZilla Client\nAnyDesk\n7-Zip\nTeamViewer\nMozilla Firefox\nHWiNFO64\nMcAfee AntiVirus\nPuTTY\nOpenVPN Connect\nSumatraPDF\nMozilla Thunderbird\nProcess Hacker\nmRemoteNG\nAvira Phantom VPN\nZabbix Agent 2\nWireshark\nNotepad++\nNmap\nZoom Workplace"
+  },
+  {
+    "id": "template-035",
+    "hardware": [
+      "Intel Core i5-13500",
+      "16 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "OpenJDK\npgAdmin 4\nMozilla Firefox\nNotepad++\nGit\nJetBrains PyCharm\nYandex Browser\nDBeaver\nMozilla Thunderbird\nPostman\nJetBrains GoLand\nSumatraPDF\nPuTTY\nPython 3.12\nWinSCP\nJetBrains WebStorm\nPostgreSQL\nNode.js\nZoom Workplace\nWireshark\nPDF24 Creator\n7-Zip\nRedis Insight\nDocker Desktop\nVLC media player"
+  },
+  {
+    "id": "template-036",
+    "hardware": [
+      "AMD Ryzen 7 5700X",
+      "64 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE",
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "software": "OBS Studio\nFontBase\nZoom Workplace\nVLC media player\nIrfanView\nBlender\nAdobe Bridge\nAdobe Photoshop\nAdobe InDesign\nKrita\nAVG Secure VPN\nNotepad++\nScribus\nAffinity Photo 2\nAdobe Illustrator\nFigma\nPanda Dome Antivirus"
+  },
+  {
+    "id": "template-037",
+    "hardware": [
+      "Intel Core i7-13700",
+      "32 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "Notion\nIrfanView\nZoom Workplace\nLibreOffice\nDropbox\nABBYY FineReader PDF\n7-Zip\nDocuWare Desktop Apps\nSlack\nMozilla Firefox\nBox Drive\nGoogle Drive\nJoplin\nONLYOFFICE Desktop Editors\nXnView MP\nTrello\nMozilla Thunderbird\nPDF24 Creator\nVLC media player\nFoxit PDF Reader\nSumatraPDF\nTrend Micro Antivirus+ Security"
+  },
+  {
+    "id": "template-038",
+    "hardware": [
+      "AMD Ryzen 7 7700",
+      "16 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE",
+      "NVIDIA RTX A2000"
+    ],
+    "software": "Notepad++\n7-Zip\nMozilla Firefox\nIrfanView\nPureRef\nAffinity Photo 2\nInkscape\nBlender\nAdobe Illustrator\nFontBase\nEmsisoft Anti-Malware\nAdobe Photoshop\nZoom Workplace\nFigma\nXnView MP\nOBS Studio\nVLC media player\nAdobe Bridge\nPDF24 Creator\nAdobe InDesign\nKrita"
+  },
+  {
+    "id": "template-039",
+    "hardware": [
+      "AMD Ryzen 7 5700X",
+      "32 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet",
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "software": "Notepad++\nYandex Browser\nAutodesk Revit\n7-Zip\nCloudCompare\nWinSCP\nSumatraPDF\nAutodesk DWG TrueView\nAutodesk Navisworks Manage\nHWiNFO64\nPuTTY\nFreeCAD\nKiCad\nOpenVPN Connect\nPDF24 Creator\nZoom Workplace\nMeshLab\nMozilla Firefox\nVLC media player\nPrusaSlicer\nUltiMaker Cura\nMozilla Thunderbird\nQGIS"
+  },
+  {
+    "id": "template-040",
+    "hardware": [
+      "AMD Ryzen 5 5600G",
+      "64 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE",
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "software": "SumatraPDF\nIrfanView\nAdobe Bridge\nBlender\nPDF24 Creator\nMozilla Firefox\n7-Zip\nOBS Studio\nAffinity Photo 2\nNotepad++\nESET Endpoint Security\nXnView MP\nKrita\nAdobe Acrobat Reader\nFigma\nAdobe InDesign\nInkscape\nVLC media player\nPureRef\nMozilla Thunderbird\nFontBase"
+  },
+  {
+    "id": "template-041",
+    "hardware": [
+      "AMD Ryzen 7 7700",
+      "16 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "360 Total Security\nZoom Workplace\nDropbox\nONLYOFFICE Desktop Editors\nNotepad++\nLibreOffice\nNorton Password Manager\nIrfanView\nBox Drive\nGoogle Drive\nVLC media player\nMozilla Thunderbird\nNotion\nPDF24 Creator\nSumatraPDF\nTrello\nNorton Secure VPN\nXnView MP\nAdobe Acrobat Reader"
+  },
+  {
+    "id": "template-042",
+    "hardware": [
+      "Intel Core i5-12400",
+      "64 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "ESET NOD32 Antivirus\nMozilla Thunderbird\nTightVNC\nVLC media player\n7-Zip\nFileZilla Client\nRealVNC Viewer\nRestic\nZoom Workplace\nCrystalDiskInfo\nPDF24 Creator\nProcess Hacker\nHWiNFO64\nWinSCP"
+  },
+  {
+    "id": "template-043",
+    "hardware": [
+      "AMD Ryzen 7 7700",
+      "32 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE",
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "software": "PDF24 Creator\nPrusaSlicer\nQGIS\nAVG Secure VPN\nOpenVPN Connect\nNotepad++\nMozilla Firefox\nUltiMaker Cura\nAutodesk Revit\nPanda Endpoint Protection\nAutoCAD\nCloudCompare\nAutodesk Navisworks Manage\nKiCad\nHWiNFO64\nMeshLab\nCrystalDiskInfo\nSumatraPDF\n7-Zip"
+  },
+  {
+    "id": "template-044",
+    "hardware": [
+      "AMD Ryzen 7 5700X",
+      "32 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "Adobe Acrobat Reader\nTrello\nBox Drive\nMozilla Thunderbird\nIrfanView\nDr.Web Security Space\nSlack\nNotepad++\nXnView MP\nABBYY FineReader PDF\nONLYOFFICE Desktop Editors\nDocuWare Desktop Apps"
+  },
+  {
+    "id": "template-045",
+    "hardware": [
+      "Intel Core i7-12700",
+      "16 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "SumatraPDF\nTightVNC\nRestic\nWinSCP\nZoom Workplace\nmRemoteNG\nAnyDesk\nNotepad++\nNmap\nMozilla Firefox\nHWiNFO64\nOpenVPN Connect\nWireshark"
+  },
+  {
+    "id": "template-046",
+    "hardware": [
+      "AMD Ryzen 5 7600",
+      "32 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE",
+      "NVIDIA RTX A2000"
+    ],
+    "software": "KiCad\nQGIS\nPuTTY\nCloudCompare\nZoom Workplace\nAutoCAD\nUltiMaker Cura\nYandex Browser\nVLC media player\nMozilla Firefox\nMozilla Thunderbird\nAutodesk Navisworks Manage\nPDF24 Creator\nEmsisoft Anti-Malware"
+  },
+  {
+    "id": "template-047",
+    "hardware": [
+      "Intel Core i7-13700",
+      "64 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet",
+      "NVIDIA RTX A2000"
+    ],
+    "software": "OBS Studio\nFontBase\nZoom Workplace\nVLC media player\nIrfanView\nBlender\nAdobe Bridge\nAdobe Photoshop\nAdobe InDesign\nKrita\nAVG Secure VPN\nNotepad++\nScribus\nAffinity Photo 2\nAdobe Illustrator\nFigma"
+  },
+  {
+    "id": "template-048",
+    "hardware": [
+      "AMD Ryzen 5 5600G",
+      "64 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet",
+      "NVIDIA RTX A2000"
+    ],
+    "software": "OpenVPN Connect\nMozilla Firefox\nAutodesk Navisworks Manage\nSumatraPDF\n7-Zip\nNotepad++\nPuTTY\nPDF24 Creator\nMeshLab\nVLC media player\nPrusaSlicer\nFreeCAD\nZoom Workplace\nHWiNFO64\nAutodesk DWG TrueView\nCloudCompare\nUltiMaker Cura\nAutoCAD\nAutodesk Revit\nMozilla Thunderbird\nWinSCP\nQGIS"
+  },
+  {
+    "id": "template-049",
+    "hardware": [
+      "Intel Core i7-13700",
+      "64 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "ABBYY FineReader PDF\nNotepad++\nZoom Workplace\nONLYOFFICE Desktop Editors\n7-Zip\nBox Drive\nMozilla Firefox\nDocuWare Desktop Apps\nMozilla Thunderbird\nGoogle Drive\nXnView MP\nPDFsam Basic\nSumatraPDF\nPDF24 Creator\nSlack\nVLC media player\nFoxit PDF Reader\nIrfanView\nTrello\nDropbox\nJoplin"
+  },
+  {
+    "id": "template-050",
+    "hardware": [
+      "Intel Core i5-12400",
+      "64 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "PDF24 Creator\nXnView MP\nFoxit PDF Reader\nNotion\nBox Drive\n7-Zip\nMozilla Firefox\nPDFsam Basic\nNorton Password Manager\nJoplin\nIrfanView\nNorton Secure VPN\nVLC media player\nABBYY FineReader PDF\nAdobe Acrobat Reader\nTrello\nNotepad++\nZoom Workplace"
+  },
+  {
+    "id": "template-051",
+    "hardware": [
+      "Intel Core i5-12400",
+      "64 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "Zoom Workplace\nDropbox\nONLYOFFICE Desktop Editors\nNotepad++\nLibreOffice\nNorton Password Manager\nIrfanView\nBox Drive\nGoogle Drive\nVLC media player\nMozilla Thunderbird\nNotion\nPDF24 Creator\nSumatraPDF\nTrello\nNorton Secure VPN\nXnView MP\nAdobe Acrobat Reader"
+  },
+  {
+    "id": "template-052",
+    "hardware": [
+      "AMD Ryzen 7 7700",
+      "64 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "Notion\nIrfanView\nZoom Workplace\nLibreOffice\nDropbox\nABBYY FineReader PDF\n7-Zip\nDocuWare Desktop Apps\nSlack\nMozilla Firefox\nBox Drive\nGoogle Drive\nJoplin\nONLYOFFICE Desktop Editors\nXnView MP\nTrello\nMozilla Thunderbird\nPDF24 Creator\nVLC media player\nFoxit PDF Reader\nSumatraPDF"
+  },
+  {
+    "id": "template-053",
+    "hardware": [
+      "Intel Core i5-12400",
+      "32 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "VLC media player\nZoom Workplace\nLibreOffice\nONLYOFFICE Desktop Editors\nGoogle Drive\nABBYY FineReader PDF\nAvira Free Antivirus\nMozilla Firefox\nFoxit PDF Reader\nDropbox\nSlack\nSumatraPDF\nComodo Firewall"
+  },
+  {
+    "id": "template-054",
+    "hardware": [
+      "AMD Ryzen 7 5700X",
+      "32 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "VLC media player\nZoom Workplace\nLibreOffice\nONLYOFFICE Desktop Editors\nGoogle Drive\nABBYY FineReader PDF\nMozilla Firefox\nFoxit PDF Reader\nDropbox\nSlack\nSumatraPDF\nComodo Firewall"
+  },
+  {
+    "id": "template-055",
+    "hardware": [
+      "Intel Core i5-12400",
+      "16 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "WinSCP\nRealVNC Viewer\nPDF24 Creator\nCrystalDiskInfo\nTightVNC\nVLC media player\nFileZilla Client\nAnyDesk\n7-Zip\nTeamViewer\nMozilla Firefox\nHWiNFO64\nPuTTY\nOpenVPN Connect\nSumatraPDF\nMozilla Thunderbird\nProcess Hacker\nmRemoteNG\nAvira Phantom VPN\nZabbix Agent 2\nWireshark\nNotepad++\nNmap\nZoom Workplace"
+  },
+  {
+    "id": "template-056",
+    "hardware": [
+      "AMD Ryzen 5 7600",
+      "16 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "RealVNC Viewer\nRestic\nNmap\nProcess Hacker\nTeamViewer\nAnyDesk\nMozilla Thunderbird\n7-Zip\nAvast Secure Browser\nWireshark\nPuTTY\nMozilla Firefox\nVLC media player\nZoom Workplace\nCrystalDiskInfo\nHWiNFO64\nPDF24 Creator\nWinSCP\nOpenVPN Connect"
+  },
+  {
+    "id": "template-057",
+    "hardware": [
+      "Intel Core i7-13700",
+      "64 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "ClamWin Free Antivirus\nSumatraPDF\nTightVNC\nRestic\nWinSCP\nZoom Workplace\nmRemoteNG\nAnyDesk\nNotepad++\nNmap\nMozilla Firefox\nHWiNFO64\nOpenVPN Connect\nWireshark"
+  },
+  {
+    "id": "template-058",
+    "hardware": [
+      "AMD Ryzen 7 5700X",
+      "32 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE",
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "software": "Sophos Endpoint Agent\nOpenVPN Connect\nMozilla Firefox\nAutodesk Navisworks Manage\nSumatraPDF\n7-Zip\nNotepad++\nPuTTY\nPDF24 Creator\nMeshLab\nVLC media player\nPrusaSlicer\nFreeCAD\nZoom Workplace\nHWiNFO64\nAutodesk DWG TrueView\nCloudCompare\nUltiMaker Cura\nAutoCAD\nAutodesk Revit\nMozilla Thunderbird\nWinSCP\nQGIS"
+  },
+  {
+    "id": "template-059",
+    "hardware": [
+      "AMD Ryzen 7 5700X",
+      "16 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "Redis Insight\nPython 3.12\nPostgreSQL\nMozilla Thunderbird\nJetBrains PyCharm\nDocker Desktop\nPDF24 Creator\nSymantec Endpoint Protection\nVLC media player\nWinSCP\nSumatraPDF\nOpenJDK\nMozilla Firefox\nWireshark\nPuTTY"
+  },
+  {
+    "id": "template-060",
+    "hardware": [
+      "Intel Core i7-12700",
+      "32 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE",
+      "NVIDIA RTX A2000"
+    ],
+    "software": "IrfanView\nZoom Workplace\nXnView MP\nMozilla Thunderbird\nOBS Studio\nBlender\nSumatraPDF\nAdobe Illustrator\nAvira Phantom VPN\nAffinity Photo 2\nVLC media player\nAdobe Acrobat Reader\nInkscape\nFontBase\nAdobe Photoshop\nPureRef\nComodo Antivirus"
+  },
+  {
+    "id": "template-061",
+    "hardware": [
+      "AMD Ryzen 7 5700X",
+      "16 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet",
+      "NVIDIA RTX A2000"
+    ],
+    "software": "VLC media player\nXnView MP\nFontBase\n7-Zip\nInkscape\nMozilla Firefox\nAdobe Acrobat Reader\nPDF24 Creator\nAdobe Illustrator\nAdobe InDesign\nPureRef\nAffinity Photo 2\nNotepad++\nZoom Workplace\nIrfanView"
+  },
+  {
+    "id": "template-062",
+    "hardware": [
+      "Intel Core i5-13500",
+      "32 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE",
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "software": "VLC media player\nXnView MP\nFontBase\n7-Zip\nInkscape\nMozilla Firefox\nAdobe Acrobat Reader\nPDF24 Creator\nAdobe Illustrator\nAdobe InDesign\nPureRef\nAffinity Photo 2\nNotepad++\nZoom Workplace\nIrfanView\nKaspersky Endpoint Security для Windows"
+  },
+  {
+    "id": "template-063",
+    "hardware": [
+      "AMD Ryzen 7 5700X",
+      "32 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE",
+      "NVIDIA RTX A2000"
+    ],
+    "software": "Panda Dome Antivirus\nNotepad++\nYandex Browser\nAutodesk Revit\n7-Zip\nCloudCompare\nWinSCP\nSumatraPDF\nAutodesk DWG TrueView\nAutodesk Navisworks Manage\nHWiNFO64\nPuTTY\nFreeCAD\nKiCad\nOpenVPN Connect\nPDF24 Creator\nZoom Workplace\nMeshLab\nMozilla Firefox\nVLC media player\nPrusaSlicer\nUltiMaker Cura\nMozilla Thunderbird\nQGIS"
+  },
+  {
+    "id": "template-064",
+    "hardware": [
+      "AMD Ryzen 5 5600G",
+      "16 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE",
+      "NVIDIA RTX A2000"
+    ],
+    "software": "MeshLab\nOpenVPN Connect\nCrystalDiskInfo\nHWiNFO64\nVLC media player\nPrusaSlicer\nBitdefender VPN\nMozilla Firefox\nFreeCAD\nAVG AntiVirus FREE\nCloudCompare\nAutodesk DWG TrueView\nAutoCAD\nSumatraPDF\nMozilla Thunderbird\nZoom Workplace\nUltiMaker Cura\nKaspersky Password Manager\nPDF24 Creator\nWinSCP"
+  },
+  {
+    "id": "template-065",
+    "hardware": [
+      "AMD Ryzen 5 7600",
+      "32 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet",
+      "NVIDIA RTX A2000"
+    ],
+    "software": "SumatraPDF\nIrfanView\nAdobe Bridge\nBlender\nPDF24 Creator\nMozilla Firefox\n7-Zip\nOBS Studio\nAffinity Photo 2\nNotepad++\nXnView MP\nKrita\nAdobe Acrobat Reader\nFigma\nAdobe InDesign\nInkscape\nVLC media player\nPureRef\nMozilla Thunderbird\nFontBase"
+  },
+  {
+    "id": "template-066",
+    "hardware": [
+      "Intel Core i7-13700",
+      "16 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE",
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "software": "QGIS\nAutodesk Revit\nAVG Secure VPN\nPrusaSlicer\nMeshLab\nOpenVPN Connect\nKiCad\nPDF24 Creator\nVLC media player\nNotepad++\nMozilla Thunderbird\nPuTTY\nHWiNFO64\nAvira Free Antivirus"
+  },
+  {
+    "id": "template-067",
+    "hardware": [
+      "AMD Ryzen 7 7700",
+      "16 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "pgAdmin 4\n7-Zip\nNotepad++\nJetBrains GoLand\nZoom Workplace\nPostman\nPostgreSQL\nNode.js\nWireshark\nPython 3.12\nGit\nJetBrains PyCharm\nOpenJDK\nMozilla Firefox\nPDF24 Creator\nPuTTY\nVLC media player\nSumatraPDF\nRedis Insight\nWinSCP\nDBeaver\nDocker Desktop\nMozilla Thunderbird\nJetBrains WebStorm"
+  },
+  {
+    "id": "template-068",
+    "hardware": [
+      "AMD Ryzen 5 5600G",
+      "64 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "Box Drive\nDropbox\nABBYY FineReader PDF\nNotion\nSumatraPDF\nGoogle Drive\nAdobe Acrobat Reader\nTrello\nNotepad++\nPDF24 Creator\nLibreOffice\nXnView MP\nZoom Workplace\nComodo Firewall\nSlack\nMozilla Firefox\nDocuWare Desktop Apps\nFoxit PDF Reader\nJoplin\nMozilla Thunderbird\nONLYOFFICE Desktop Editors\nIrfanView\nBitdefender Antivirus Plus"
+  },
+  {
+    "id": "template-069",
+    "hardware": [
+      "Intel Core i7-13700",
+      "64 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "Dr.Web Security Space\nPostgreSQL\nVLC media player\nSumatraPDF\nBitdefender VPN\n7-Zip\nNode.js\nWinSCP\nJetBrains WebStorm\nKaspersky Password Manager\nPuTTY\nGit\npgAdmin 4\nWireshark\nMozilla Firefox\nZoom Workplace\nDocker Desktop\nPython 3.12\nJetBrains PyCharm\nPDF24 Creator\nMozilla Thunderbird\nRedis Insight"
+  },
+  {
+    "id": "template-070",
+    "hardware": [
+      "Intel Core i5-13500",
+      "16 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE",
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "software": "Panda Endpoint Protection\nScribus\nZoom Workplace\nMozilla Firefox\nPDF24 Creator\n7-Zip\nMozilla Thunderbird\nAdobe Bridge\nFigma\nAdobe Illustrator\nVLC media player"
+  },
+  {
+    "id": "template-071",
+    "hardware": [
+      "AMD Ryzen 7 7700",
+      "16 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "Git\nOpenJDK\n7-Zip\nDocker Desktop\nVLC media player\nPuTTY\nJetBrains WebStorm\nClamWin Free Antivirus\nPDF24 Creator\npgAdmin 4\nNode.js\nPython 3.12\nZoom Workplace\nMozilla Thunderbird\nRedis Insight"
+  },
+  {
+    "id": "template-072",
+    "hardware": [
+      "AMD Ryzen 7 7700",
+      "64 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "RealVNC Viewer\nRestic\nNmap\nProcess Hacker\nTeamViewer\nAnyDesk\nMozilla Thunderbird\n7-Zip\nAvast Secure Browser\nWireshark\nPuTTY\nMozilla Firefox\nVLC media player\nZoom Workplace\nCrystalDiskInfo\nHWiNFO64\nPDF24 Creator\nWinSCP\nOpenVPN Connect\nKaspersky Endpoint Security для Windows"
+  },
+  {
+    "id": "template-073",
+    "hardware": [
+      "AMD Ryzen 7 7700",
+      "64 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "Mozilla Thunderbird\nFileZilla Client\nWireshark\nTightVNC\nNotepad++\nPuTTY\nNmap\nHWiNFO64\nBitdefender VPN\nOpenVPN Connect\nSumatraPDF\nmRemoteNG\nTeamViewer\nProcess Hacker\nVLC media player\nZoom Workplace\nMozilla Firefox\n7-Zip\nKaspersky Password Manager\nCrystalDiskInfo\nRestic\nPDF24 Creator\nWinSCP\nRealVNC Viewer\nAnyDesk"
+  },
+  {
+    "id": "template-074",
+    "hardware": [
+      "Intel Core i5-12400",
+      "32 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet",
+      "NVIDIA RTX A2000"
+    ],
+    "software": "KiCad\nQGIS\nPuTTY\nCloudCompare\nZoom Workplace\nAutoCAD\nUltiMaker Cura\nYandex Browser\nVLC media player\nMozilla Firefox\nMozilla Thunderbird\nAutodesk Navisworks Manage\nPDF24 Creator"
+  },
+  {
+    "id": "template-075",
+    "hardware": [
+      "Intel Core i7-13700",
+      "64 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "OpenJDK\npgAdmin 4\nMozilla Firefox\nNotepad++\nGit\nJetBrains PyCharm\nYandex Browser\nDBeaver\nMozilla Thunderbird\nPostman\nJetBrains GoLand\nSumatraPDF\nPuTTY\nPython 3.12\nWinSCP\nJetBrains WebStorm\nPostgreSQL\nNode.js\nZoom Workplace\nWireshark\nPDF24 Creator\n7-Zip\nRedis Insight\nDocker Desktop\nVLC media player\nАнтивирус Касперского"
+  },
+  {
+    "id": "template-076",
+    "hardware": [
+      "AMD Ryzen 5 5600G",
+      "32 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Realtek RTL8125 2.5GbE"
+    ],
+    "software": "ABBYY FineReader PDF\nNotepad++\nZoom Workplace\nONLYOFFICE Desktop Editors\n7-Zip\nBox Drive\nMozilla Firefox\nDocuWare Desktop Apps\nMozilla Thunderbird\nGoogle Drive\nXnView MP\nPDFsam Basic\nSumatraPDF\nPDF24 Creator\nSlack\nVLC media player\nFoxit PDF Reader\nIrfanView\nTrello\nDropbox\nJoplin\nMcAfee AntiVirus"
+  },
+  {
+    "id": "template-077",
+    "hardware": [
+      "Intel Core i7-13700",
+      "32 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "DBeaver\nMozilla Firefox\nVLC media player\nPostman\nJetBrains PyCharm\nOpenJDK\nWireshark\npgAdmin 4\nRedis Insight\nWinSCP\nZoom Workplace\nDocker Desktop\n7-Zip\nPDF24 Creator"
+  },
+  {
+    "id": "template-078",
+    "hardware": [
+      "Intel Core i5-12400",
+      "32 GB DDR-RAM",
+      "2048 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet",
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "software": "Scribus\nZoom Workplace\nMozilla Firefox\nPDF24 Creator\n7-Zip\nMozilla Thunderbird\nAdobe Bridge\nFigma\nAdobe Illustrator\nVLC media player"
+  },
+  {
+    "id": "template-079",
+    "hardware": [
+      "AMD Ryzen 5 5600G",
+      "64 GB DDR-RAM",
+      "1024 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet",
+      "NVIDIA GeForce RTX 4060"
+    ],
+    "software": "QGIS\nAutodesk Revit\nAVG Secure VPN\nPrusaSlicer\nMeshLab\nOpenVPN Connect\nKiCad\nPDF24 Creator\nVLC media player\nNotepad++\nMozilla Thunderbird\nPuTTY\nHWiNFO64"
+  },
+  {
+    "id": "template-080",
+    "hardware": [
+      "AMD Ryzen 5 7600",
+      "64 GB DDR-RAM",
+      "512 GB NVMe SSD",
+      "Intel I219-LM Gigabit Ethernet"
+    ],
+    "software": "Mozilla Thunderbird\nTightVNC\nVLC media player\n7-Zip\nFileZilla Client\nRealVNC Viewer\nRestic\nZoom Workplace\nCrystalDiskInfo\nPDF24 Creator\nProcess Hacker\nHWiNFO64\nWinSCP"
+  }
+]

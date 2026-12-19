@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "route": "q3-32b-fp8",
+  "round": 3,
+  "target": "with",
+  "submitted": true,
+  "exact": false,
+  "tp": 25000,
+  "fp": 0,
+  "fn": 22500,
+  "distinct_seen": false,
+  "distinct_called": false,
+  "calls": 2,
+  "usd": 0.00059508,
+  "f1": 0.6896551724137931
+}

@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "route": "q35-35b-fp4",
+  "round": 1,
+  "target": "with",
+  "submitted": true,
+  "exact": false,
+  "tp": 26250,
+  "fp": 3750,
+  "fn": 21250,
+  "distinct_seen": false,
+  "distinct_called": false,
+  "calls": 7,
+  "usd": 0.006762595,
+  "f1": 0.6774193548387096
+}

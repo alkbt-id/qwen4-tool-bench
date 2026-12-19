@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "route": "fp8",
+  "round": 3,
+  "target": "with",
+  "submitted": true,
+  "exact": false,
+  "tp": 42500,
+  "fp": 0,
+  "fn": 5000,
+  "distinct_seen": true,
+  "distinct_called": true,
+  "calls": 8,
+  "usd": 0.0020044439999999998,
+  "f1": 0.9444444444444444,
+  "diagnostics": {
+    "inspected_titles": 117,
+    "catalog_size": 117,
+    "product_pct": 89.47368421052632,
+    "missed_antiviruses": [
+      "Panda Endpoint Protection",
+      "Symantec Endpoint Protection"
+    ],
+    "extra_matches": []
+  }
+}

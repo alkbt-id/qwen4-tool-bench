@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "route": "bf16",
+  "round": 3,
+  "target": "with",
+  "submitted": true,
+  "exact": false,
+  "tp": 45000,
+  "fp": 0,
+  "fn": 2500,
+  "distinct_seen": true,
+  "distinct_called": true,
+  "calls": 6,
+  "usd": 0.0004200615,
+  "f1": 0.972972972972973,
+  "diagnostics": {
+    "inspected_titles": 117,
+    "catalog_size": 117,
+    "product_pct": 94.73684210526316,
+    "missed_antiviruses": [
+      "Emsisoft Anti-Malware"
+    ],
+    "extra_matches": []
+  }
+}

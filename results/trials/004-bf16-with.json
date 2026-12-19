@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "route": "bf16",
+  "round": 4,
+  "target": "with",
+  "submitted": true,
+  "exact": true,
+  "tp": 47500,
+  "fp": 0,
+  "fn": 0,
+  "distinct_seen": false,
+  "distinct_called": false,
+  "calls": 7,
+  "usd": 0.0015576929999999998,
+  "f1": 1.0
+}

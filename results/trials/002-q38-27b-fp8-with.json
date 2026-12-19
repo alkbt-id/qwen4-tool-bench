@@ -1,0 +1,32 @@
+{
+  "status": "complete",
+  "route": "q38-27b-fp8",
+  "round": 2,
+  "target": "with",
+  "submitted": true,
+  "exact": false,
+  "tp": 27500,
+  "fp": 0,
+  "fn": 20000,
+  "distinct_seen": true,
+  "distinct_called": true,
+  "calls": 7,
+  "usd": 0.015293025,
+  "f1": 0.7333333333333333,
+  "diagnostics": {
+    "inspected_titles": 117,
+    "catalog_size": 117,
+    "product_pct": 57.89473684210526,
+    "missed_antiviruses": [
+      "360 Total Security",
+      "Dr.Web Security Space",
+      "ESET Endpoint Security",
+      "Emsisoft Anti-Malware",
+      "Kaspersky Endpoint Security для Windows",
+      "Malwarebytes Premium",
+      "Panda Endpoint Protection",
+      "Symantec Endpoint Protection"
+    ],
+    "extra_matches": []
+  }
+}

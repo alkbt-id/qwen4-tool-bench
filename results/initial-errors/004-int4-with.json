@@ -1,0 +1,15 @@
+{
+  "status": "error",
+  "route": "int4",
+  "round": 4,
+  "target": "with",
+  "submitted": false,
+  "exact": false,
+  "tp": null,
+  "fp": null,
+  "fn": null,
+  "distinct_seen": null,
+  "calls": 3,
+  "usd": 0.0276740352,
+  "f1": null
+}

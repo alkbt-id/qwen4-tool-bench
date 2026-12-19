@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "route": "int4",
+  "round": 2,
+  "target": "with",
+  "submitted": true,
+  "exact": true,
+  "tp": 47500,
+  "fp": 0,
+  "fn": 0,
+  "distinct_seen": false,
+  "distinct_called": false,
+  "calls": 19,
+  "usd": 0.0020743439999999997,
+  "f1": 1.0
+}

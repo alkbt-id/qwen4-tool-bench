@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "route": "fp8",
+  "round": 4,
+  "target": "without",
+  "submitted": true,
+  "exact": true,
+  "tp": 48750,
+  "fp": 0,
+  "fn": 0,
+  "distinct_seen": true,
+  "distinct_called": true,
+  "calls": 7,
+  "usd": 0.00150772,
+  "f1": 1.0,
+  "diagnostics": {
+    "inspected_titles": 117,
+    "catalog_size": 117,
+    "product_pct": 100.0,
+    "missed_antiviruses": [],
+    "extra_matches": []
+  }
+}

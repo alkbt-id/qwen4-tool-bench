@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "route": "fp8",
+  "round": 1,
+  "target": "without",
+  "submitted": true,
+  "exact": false,
+  "tp": 45000,
+  "fp": 2500,
+  "fn": 3750,
+  "distinct_seen": false,
+  "distinct_called": false,
+  "calls": 7,
+  "usd": 0.0008005200000000001,
+  "f1": 0.935064935064935
+}

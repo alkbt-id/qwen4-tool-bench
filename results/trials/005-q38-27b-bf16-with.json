@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "route": "q38-27b-bf16",
+  "round": 5,
+  "target": "with",
+  "submitted": true,
+  "exact": true,
+  "tp": 47500,
+  "fp": 0,
+  "fn": 0,
+  "distinct_seen": false,
+  "distinct_called": false,
+  "calls": 8,
+  "usd": 0.033842750000000005,
+  "f1": 1.0
+}
