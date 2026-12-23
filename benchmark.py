@@ -327,6 +327,8 @@ def run_pending(directory, budget, pending, records, api_key, client_type, load,
             record.update(score(selected, gold[target], gold["neutral"]),
                           calls=client.calls,
                           usd=client.spent, status="complete")
+            if events and events[-1]["kind"] == "timeout":
+                record["timed_out"] = True
             try:
                 updated = rescore(record, events, cards, gold, selected)
                 json.dumps(updated, allow_nan=False)

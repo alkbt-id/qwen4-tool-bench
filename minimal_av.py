@@ -43,6 +43,7 @@ def main(argv=None):
     previous_cloud_routes = cloud.EXTRA_ROUTES
     previous_routes = benchmark.ROUTES
     previous_protocol = session.PROTOCOL
+    previous_deadline = session.TRIAL_DEADLINE_SECONDS
     previous_key = os.environ.get("OPENROUTER_API_KEY")
     key = fallback_api_key() if "--live" in args and not previous_key else None
 
@@ -50,11 +51,13 @@ def main(argv=None):
         cloud.EXTRA_ROUTES = {**previous_cloud_routes, **routes}
         benchmark.ROUTES = (*benchmark.DEFAULT_ROUTES, *cloud.EXTRA_ROUTES)
         session.PROTOCOL = HERE / "minimal_protocol.json"
+        session.TRIAL_DEADLINE_SECONDS = 300
         if key:
             os.environ["OPENROUTER_API_KEY"] = key
         return benchmark.main(args)
     finally:
         session.PROTOCOL = previous_protocol
+        session.TRIAL_DEADLINE_SECONDS = previous_deadline
         benchmark.ROUTES = previous_routes
         cloud.EXTRA_ROUTES = previous_cloud_routes
         if key:

@@ -160,6 +160,8 @@ def verified_attempts(root, cards, gold, questions, system):
             if not terminal or terminal["kind"] != "trial_result":
                 raise ValueError(f"Нет события trial_result для завершённой попытки в {path}")
             selected = None if terminal["selected"] is None else set(terminal["selected"])
+            if record.get("timed_out") and selected is not None:
+                raise ValueError(f"В попытке с превышением лимита сохранён результат submit в {path}")
             events = terminal["events"]
             base = {"status": status, "target": target, "submitted": selected is not None}
             if record.get("diagnostics_error"):
@@ -250,14 +252,17 @@ def print_attempts(records, routes, questions):
           "`distinct` в любой момент | `distinct` до первого фильтра | "
           "`product_pct` по цепочке `submit` | Исходный `product_pct` | "
           "Пропущенные продукты | Лишние продукты | Запросы | USD | "
-          "USD при `error`, с возможным резервом |")
+          "USD при ошибке или лимите времени, с возможным резервом |")
     print("|---:|---|---|---|---|---|---|---|---|---:|---:|---|---|---:|---:|---:|")
     for record in records:
         number, route, target = (record[key] for key in ("round", "route", "target"))
         model, quantization, _, provider, *_ = routes[route]
         status, calls, usd = (record["status"], record.get("calls"), record.get("usd"))
+        timed_out = status == "complete" and record.get("timed_out") is True
         label = status
-        if category := record.get("error_category"):
+        if timed_out:
+            label = "complete / лимит времени"
+        elif category := record.get("error_category"):
             label = f"{status} / {category}"
         elif record.get("diagnostics_error"):
             label = f"{status} / ошибка диагностики"
@@ -276,8 +281,8 @@ def print_attempts(records, routes, questions):
         missed = show_products(diagnostics.get("missed_antiviruses"))
         extra = show_products(diagnostics.get("extra_matches"))
         usage = "—" if calls is None else str(calls)
-        amount = "—" if usd is None else f"{usd:.10f}".rstrip("0").rstrip(".")
-        regular, error = ("—", amount) if status == "error" else (amount, "—")
+        amount = "—" if usd is None or record.get("usd_unknown") else f"{usd:.10f}".rstrip("0").rstrip(".")
+        regular, error = ("—", amount) if status == "error" or timed_out else (amount, "—")
         print(f"| {number:03d} | `{model}` | {quantization.upper()} | {provider} | "
               f"{questions[target]} | {label} | {submit} | {any_distinct} | {distinct} | "
               f"{product} | {original_product} | "
@@ -365,6 +370,8 @@ def main():
     print_compact(without_system)
     print("</details>\n")
     print("<details>\n<summary>Подробности запусков</summary>\n")
+    print("В ходе серии с коротким системным сообщением ввели лимит 300 секунд на весь вопрос. "
+          "Ранее завершённые результаты сохранили. Превышение лимита даёт 0% за попытку.\n")
     print("В каталоге 117 названий программ, включая 19 эталонных антивирусов "
           "и два нейтральных названия — Sophos Endpoint Agent и Symantec Endpoint Protection Manager.\n")
     for question in questions.values():
@@ -399,9 +406,10 @@ def main():
     print("В таблицах показаны сохранённые попытки. Число повторов и набор вопросов "
           "различаются по маршрутам и сериям. Каждую строку следует читать как результат одной "
           "попытки.\n")
-    print("Для `error` сумма вынесена в отдельный столбец. Она может включать подтверждённые "
-          "расходы предыдущих запросов и резерв по последнему запросу. Журналы не содержат разбивки "
-          "этой суммы. Текущие попытки появятся после сохранения итоговой записи.\n")
+    print("Расходы при ошибке или превышении лимита времени показаны в отдельном столбце. "
+          "Сумма может включать подтверждённые расходы и резерв по последнему запросу. "
+          "Прочерк в этом столбце означает, что сумма неизвестна или запись к нему не относится. "
+          "Текущие попытки появятся после сохранения итоговой записи.\n")
 
     print("## Короткое системное сообщение\n")
     print(f"Полное начальное сообщение в роли `system` ([протокол](minimal_protocol.json))\n\n"

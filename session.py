@@ -3,12 +3,21 @@
 from copy import deepcopy
 import json
 from pathlib import Path
+import os
+import signal
+from threading import Timer
+from time import monotonic
 
 
 MAX_TURNS = 24
 MAX_CALLS = 64
 PROTOCOL = Path(__file__).with_name('protocol.json')
 TOOLS = ('query', 'inspect', 'submit')
+TRIAL_DEADLINE_SECONDS = None
+
+
+class _TrialDeadline(BaseException):
+    """Interrupt the trial through engine and transport exception handlers."""
 
 
 def run_task(cards, target, chat):
@@ -28,18 +37,65 @@ def run_task(cards, target, chat):
     """
     from inventory import make_engine
 
+    seconds = TRIAL_DEADLINE_SECONDS
+    events = []
+    if seconds is None:
+        return _run_task(make_engine(cards), target, chat, events)
+
+    deadline = monotonic() + seconds
+    active = True
+    engine = None
+
+    def handle_deadline(_signum, _frame):
+        nonlocal active
+        if active and monotonic() >= deadline:
+            active = False
+            raise _TrialDeadline
+
+    previous = signal.signal(signal.SIGUSR1, handle_deadline)
+    timer = Timer(seconds, os.kill, args=(os.getpid(), signal.SIGUSR1))
+    try:
+        try:
+            timer.start()
+            engine = make_engine(cards)
+            return _run_task(engine, target, chat, events, deadline)
+        finally:
+            active = False
+    except _TrialDeadline:
+        if (engine is not None and engine.submitted is not None and events
+                and events[-1]['kind'] == 'submit' and not events[-1]['result'].get('error')):
+            return set(engine.submitted), events
+        turn = events[-1]['turn'] if events else 1
+        events.append(dict(kind='timeout', turn=turn, action={},
+                           result={'seconds': seconds}))
+        return None, events
+    finally:
+        timer.cancel()
+        if timer.ident is not None:
+            timer.join()
+        signal.signal(signal.SIGUSR1, previous)
+
+
+def _run_task(engine, target, chat, events, deadline=None):
+    """Run a boolean question target with the query engine and chat callback.
+
+    engine is the inventory query engine, chat accepts message and tool lists,
+    and events is the mutable list of call event dictionaries. deadline is an
+    optional monotonic timestamp in seconds. Return selected IDs or None
+    together with that event list.
+    """
     protocol = json.loads(PROTOCOL.read_text(encoding='utf-8'))
     messages = [
         dict(role='system', content=protocol['system']),
         dict(role='user', content=protocol['questions'][int(target)]),
     ]
-    events = []
-    engine = make_engine(cards)
     calls_used = 0
     previous = None
     repeated = 0
     for turn in range(1, MAX_TURNS + 1):
         assistant = chat(deepcopy(messages), deepcopy(protocol['tools']))
+        if deadline is not None and monotonic() >= deadline:
+            raise _TrialDeadline
         calls = assistant.get('tool_calls') or []
         if not calls:
             events.append(dict(kind='failure', turn=turn, action={},
@@ -85,6 +141,8 @@ def run_task(cards, target, chat):
             except (ValueError, KeyError, TypeError, TimeoutError) as exc:
                 result = (engine.error_result(engine_action, exc) if engine_action is not None
                           else {'error': str(exc) or 'Invalid tool call.'})
+            if deadline is not None and monotonic() >= deadline:
+                raise _TrialDeadline
             kind = name if name in TOOLS else 'failure'
             events.append(dict(kind=kind, turn=turn, action=action, result=result))
             if engine.submitted is not None:
