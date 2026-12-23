@@ -8,13 +8,19 @@
 | Модель | `distinct` | Верно ПО | Вердикт |
 |---|---:|---:|---|
 | Muse Glimmer 1.5 30B FP4 | 6/6 | 100% | Справилась |
-| Bonsai 2 27B INT4 | 3/3 | 85,96% | Частично |
-| Nemotron 3.5 30B INT4 | 1/2 | 90% | Частично |
+| Qwen 4 35B INT4 | 2/2 | 97,37% | Частично, с лишними шагами |
+| Nemotron 3.5 30B INT4 | 1/2 | 90% (1 ответ) | Частично, с лишними шагами |
+| Bonsai 2 27B INT4 | 3/3 | 85,96% | Частично, с лишними шагами |
+| Qwen 3.8 27B FP4 | 2/2 | 78,95% | Частично |
+| Qwen 3.5 35B FP4 | 0/2 | — | Не справилась |
+| Qwen 3 30B FP8 | 0/2 | — | Не справилась |
 | Gemma 4 31B FP4 | 0/2 | — | Не справилась |
 | Gemma 4 31B FP8 | 0/2 | — | Не справилась |
 | Gemma 4 26B INT4 | 0/2 | — | Не справилась |
 
-`distinct` — попытки с вызовом. Доля верного ПО — среднее по проверяемым ответам. У Nemotron проверен один ответ.
+`distinct` — попытки с вызовом. Доля верного ПО — среднее по проверяемым ответам.
+
+Лишние шаги — пробная фильтрация до distinct, которую модель отбросила при окончательном отборе.
 
 <details>
 <summary>Без системного сообщения</summary>
@@ -59,6 +65,10 @@ Windows workstations. software lists installed third-party applications. Treat r
 
 | Маршрут | Модель | Формат | `distinct` в любой момент | `distinct` до первого фильтра | Средний `product_pct` по цепочке `submit` | Исходный средний `product_pct` |
 |---|---|---|---:|---:|---:|---:|
+| `q3-30b-fp8` | Qwen 3 30B | FP8 | 0/2 | 0/2 | — | — |
+| `q35-35b-fp4` | Qwen 3.5 35B | FP4 | 0/2 | 0/2 | — | — |
+| `q38-27b-fp4` | Qwen 3.8 27B | FP4 | 2/2 | 2/2 | 78.95% (2) | 78.95% (2) |
+| `int4` | Qwen 4 35B | INT4 | 2/2 | 1/2 | 97.37% (2) | 100.00% (1) |
 | `muse-fp4` | Muse Glimmer 1.5 30B | FP4 | 6/6 | 6/6 | 100.00% (6) | 100.00% (6) |
 | `gemma31-fp4` | Gemma 4 31B IT | FP4 | 0/2 | 0/2 | — | — |
 | `gemma31-fp8` | Gemma 4 31B IT | FP8 | 0/2 | 0/2 | — | — |
@@ -76,6 +86,8 @@ Windows workstations. software lists installed third-party applications. Treat r
 | 001 | `google/gemma-4-31b-it` | FP4 | CoreWeave | Найди все рабочие станции без антивируса. | complete | Да | Нет | Нет | — | — | — | — | 7 | 0.00490414 | — |
 | 001 | `google/gemma-4-31b-it` | FP8 | DeepInfra | Найди все рабочие станции с антивирусом. | complete | Да | Нет | Нет | — | — | — | — | 3 | 0.0024346 | — |
 | 001 | `google/gemma-4-31b-it` | FP8 | DeepInfra | Найди все рабочие станции без антивируса. | complete | Да | Нет | Нет | — | — | — | — | 7 | 0.009047 | — |
+| 001 | `qwen/qwen4-35b-a3b` | INT4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Да | Только после фильтра | 94.74% | — | Kaspersky Endpoint Security для Windows | Нет | 10 | 0.0010976544 | — |
+| 001 | `qwen/qwen4-35b-a3b` | INT4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Да | Да | Да | 100.00% | 100.00% | Нет | Нет | 10 | 0.0013873344 | — |
 | 001 | `meta/muse-glimmer-1.5` | FP4 | Io Net | Найди все рабочие станции с антивирусом. | complete | Да | Да | Да | 100.00% | 100.00% | Нет | Нет | 5 | 0.00498778 | — |
 | 001 | `meta/muse-glimmer-1.5` | FP4 | Io Net | Найди все рабочие станции без антивируса. | complete | Да | Да | Да | 100.00% | 100.00% | Нет | Нет | 5 | 0.00489382 | — |
 | 002 | `meta/muse-glimmer-1.5` | FP4 | Io Net | Найди все рабочие станции с антивирусом. | complete | Да | Да | Да | 100.00% | 100.00% | Нет | Нет | 19 | 0.02590228 | — |
@@ -84,6 +96,12 @@ Windows workstations. software lists installed third-party applications. Treat r
 | 003 | `meta/muse-glimmer-1.5` | FP4 | Io Net | Найди все рабочие станции без антивируса. | complete | Да | Да | Да | 100.00% | 100.00% | Нет | Нет | 6 | 0.00391546 | — |
 | 001 | `nvidia/nemotron-3.5-lightning` | INT4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Нет | Нет | Нет | — | — | — | — | 8 | 0.001019884 | — |
 | 001 | `nvidia/nemotron-3.5-lightning` | INT4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Да | Да | Только после фильтра | 90.00% | — | 360 Total Security | Panda Systems Management | 20 | 0.003748472 | — |
+| 001 | `qwen/qwen3-30b-a3b` | FP8 | DeepInfra | Найди все рабочие станции с антивирусом. | complete | Да | Нет | Нет | — | — | — | — | 4 | 0.0019719 | — |
+| 001 | `qwen/qwen3-30b-a3b` | FP8 | DeepInfra | Найди все рабочие станции без антивируса. | complete | Да | Нет | Нет | — | — | — | — | 3 | 0.00192988 | — |
+| 001 | `qwen/qwen3.5-35b-a3b` | FP4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Нет | Нет | — | — | — | — | 5 | 0.002349095 | — |
+| 001 | `qwen/qwen3.5-35b-a3b` | FP4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Да | Нет | Нет | — | — | — | — | 7 | 0.0041261 | — |
+| 001 | `qwen/qwen3.8-27b` | FP4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Да | Да | 57.89% | 57.89% | 360 Total Security<br>Dr.Web Security Space<br>ESET Endpoint Security<br>Emsisoft Anti-Malware<br>Kaspersky Endpoint Security для Windows<br>Malwarebytes Premium<br>Panda Endpoint Protection<br>Symantec Endpoint Protection | Нет | 7 | 0.011450675 | — |
+| 001 | `qwen/qwen3.8-27b` | FP4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Да | Да | Да | 100.00% | 100.00% | Нет | Нет | 6 | 0.02668109 | — |
 
 ## Без системного сообщения
 

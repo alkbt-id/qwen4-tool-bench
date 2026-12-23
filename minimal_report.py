@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 
+import cloud
 from benchmark import TARGETS, product_percentage, trial_name
 from cloud import MAX_TOKENS, TIMEOUT_SECONDS
 from diagnostics import diagnose
@@ -17,6 +18,10 @@ from session import MAX_CALLS, MAX_TURNS
 HERE = Path(__file__).resolve().parent
 MODEL_NAMES = {
     "meta/muse-glimmer-1.5": "Muse Glimmer 1.5 30B",
+    "qwen/qwen4-35b-a3b": "Qwen 4 35B",
+    "qwen/qwen3.8-27b": "Qwen 3.8 27B",
+    "qwen/qwen3.5-35b-a3b": "Qwen 3.5 35B",
+    "qwen/qwen3-30b-a3b": "Qwen 3 30B",
     "google/gemma-4-31b-it": "Gemma 4 31B IT",
     "google/gemma-4-26b-a4b-it": "Gemma 4 26B A4B IT",
     "prism-ml/ternary-bonsai-2-27b": "Ternary Bonsai 2 27B",
@@ -268,6 +273,10 @@ def print_compact(records):
     """Напечатать краткую таблицу из сверенных записей records (list[dict])."""
     names = (
         ("muse-fp4", "Muse Glimmer 1.5 30B FP4"),
+        ("int4", "Qwen 4 35B INT4"),
+        ("q38-27b-fp4", "Qwen 3.8 27B FP4"),
+        ("q35-35b-fp4", "Qwen 3.5 35B FP4"),
+        ("q3-30b-fp8", "Qwen 3 30B FP8"),
         ("bonsai-int4", "Bonsai 2 27B INT4"),
         ("nemotron-int4", "Nemotron 3.5 30B INT4"),
         ("gemma31-fp4", "Gemma 4 31B FP4"),
@@ -276,6 +285,7 @@ def print_compact(records):
     )
     print("| Модель | `distinct` | Верно ПО | Вердикт |")
     print("|---|---:|---:|---|")
+    rows = []
     for route, name in names:
         complete = [record for record in records
                     if record["route"] == route and record["status"] == "complete"]
@@ -288,18 +298,35 @@ def print_compact(records):
         if products:
             mean = math.fsum(products) / len(products)
             correct = f"{mean:.2f}".rstrip("0").rstrip(".").replace(".", ",") + "%"
-            verdict = "Справилась" if len(products) == len(complete) and all(p == 100 for p in products) else "Частично"
+            if route == "nemotron-int4" and len(products) == 1:
+                correct += " (1 ответ)"
+            late = any(record.get("distinct_after_filter")
+                       and product_percentage(record.get("submit_diagnostics")) is not None
+                       for record in complete)
+            if len(products) == len(complete) and all(value == 100 for value in products):
+                verdict = "Справилась с лишними шагами" if late else "Справилась"
+                rank = (int(late), 0)
+            else:
+                verdict = "Частично, с лишними шагами" if late else "Частично"
+                rank = (2, -mean)
         else:
             correct = "—"
             verdict = "Не справилась"
-        print(f"| {name} | {calls}/{len(complete)} | {correct} | {verdict} |")
+            rank = (3, 0)
+        rows.append((rank, f"| {name} | {calls}/{len(complete)} | {correct} | {verdict} |"))
+    for _, row in sorted(rows, key=lambda item: item[0]):
+        print(row)
     print()
 
 
 def main():
     """Вывести отчёт в stdout без параметров и вернуть код выхода 0."""
     protocol = read_json(HERE / "minimal_protocol.json")
-    routes = read_json(HERE / "routes.json")
+    routes = {
+        **cloud.EXTRA_ROUTES,
+        "int4": (cloud.MODEL, "int4", *cloud.ROUTES["int4"]),
+        **read_json(HERE / "routes.json"),
+    }
     cards, gold = load_inventory()
     questions = dict(zip(("without", "with"), protocol["questions"], strict=True))
     system = protocol["system"]
@@ -316,11 +343,8 @@ def main():
     print()
     compact_records = with_system + restarted
     print_compact(compact_records)
-    nemotron_scores = sum(product_percentage(record.get("submit_diagnostics")) is not None
-                          for record in compact_records if record["route"] == "nemotron-int4")
-    note = " У Nemotron проверен один ответ." if nemotron_scores == 1 else ""
-    print("`distinct` — попытки с вызовом. Доля верного ПО — среднее по проверяемым ответам."
-          f"{note}\n")
+    print("`distinct` — попытки с вызовом. Доля верного ПО — среднее по проверяемым ответам.\n")
+    print("Лишние шаги — пробная фильтрация до distinct, которую модель отбросила при окончательном отборе.\n")
     print("<details>\n<summary>Без системного сообщения</summary>\n")
     print_compact(without_system)
     print("</details>\n")
