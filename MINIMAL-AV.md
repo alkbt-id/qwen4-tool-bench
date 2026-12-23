@@ -5,7 +5,7 @@
 - «Найди все рабочие станции с антивирусом.»
 - «Найди все рабочие станции без антивируса.»
 
-**Завершено 87 из 100 попыток.**
+**Завершено 89 из 100 попыток.**
 
 | Модель | `distinct` | Итог | Вердикт |
 |---|---:|---:|---|
@@ -18,7 +18,7 @@
 | Qwen 3 30B FP8 | 0/10 | 0% | Не справилась |
 | Gemma 4 31B FP4 | 0/10 | 0% | Не справилась |
 | Gemma 4 31B FP8 | 1/10 | 0% | Не справилась |
-| Gemma 4 26B INT4 | 0/8 | 0% | Не справилась |
+| Gemma 4 26B INT4 | 0/10 | 0% | Не справилась |
 
 `distinct` — попытки с вызовом. Итог — средняя доля верно выбранного ПО по всем завершённым попыткам. Без `submit` или полного просмотра 117 названий — 0%.
 
@@ -74,7 +74,7 @@ Windows workstations. software lists installed third-party applications. Treat r
 | `muse-fp4` | Muse Glimmer 1.5 30B | FP4 | 10/10 | 10/10 | 100.00% (10) | 100.00% (10) |
 | `gemma31-fp4` | Gemma 4 31B IT | FP4 | 0/10 | 0/10 | — | — |
 | `gemma31-fp8` | Gemma 4 31B IT | FP8 | 1/10 | 0/10 | — | — |
-| `gemma26-int4` | Gemma 4 26B A4B IT | INT4 | 0/8 | 0/8 | — | — |
+| `gemma26-int4` | Gemma 4 26B A4B IT | INT4 | 0/10 | 0/10 | — | — |
 | `bonsai-int4` | Ternary Bonsai 2 27B | INT4 | 2/2 | 0/2 | 100.00% (2) | — |
 | `nemotron-int4` | Nemotron 3.5 Lightning 30B | INT4 | 1/10 | 0/10 | 90.00% (1) | — |
 
@@ -90,6 +90,8 @@ Windows workstations. software lists installed third-party applications. Treat r
 | 003 | `google/gemma-4-26b-a4b-it` | INT4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Да | Нет | Нет | — | — | — | — | 19 | 0.0064517739 | — |
 | 004 | `google/gemma-4-26b-a4b-it` | INT4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Нет | Нет | — | — | — | — | 6 | 0.0014110043 | — |
 | 004 | `google/gemma-4-26b-a4b-it` | INT4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Нет | Нет | Нет | — | — | — | — | 24 | 0.0069390762 | — |
+| 005 | `google/gemma-4-26b-a4b-it` | INT4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Нет | Нет | — | — | — | — | 6 | 0.0008193612 | — |
+| 005 | `google/gemma-4-26b-a4b-it` | INT4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Да | Нет | Нет | — | — | — | — | 9 | 0.0032966577 | — |
 | 001 | `google/gemma-4-31b-it` | FP4 | CoreWeave | Найди все рабочие станции с антивирусом. | complete | Да | Нет | Нет | — | — | — | — | 3 | 0.00131864 | — |
 | 001 | `google/gemma-4-31b-it` | FP4 | CoreWeave | Найди все рабочие станции без антивируса. | complete | Да | Нет | Нет | — | — | — | — | 7 | 0.00490414 | — |
 | 002 | `google/gemma-4-31b-it` | FP4 | CoreWeave | Найди все рабочие станции с антивирусом. | complete | Да | Нет | Нет | — | — | — | — | 3 | 0.00132622 | — |
