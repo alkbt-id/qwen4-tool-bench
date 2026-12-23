@@ -5,13 +5,13 @@
 - «Найди все рабочие станции с антивирусом.»
 - «Найди все рабочие станции без антивируса.»
 
-**Завершено 91 из 100 попыток.**
+**Завершено 92 из 100 попыток.**
 
 | Модель | `distinct` | Итог | Вердикт |
 |---|---:|---:|---|
 | Muse Glimmer 1.5 30B FP4 | 10/10 | 100% | Справилась |
 | Bonsai 2 27B INT4 | 3/3 | 85,96% | Частично, с лишними шагами |
-| Qwen 3.8 27B FP4 | 8/8 | 78,95% | Частично |
+| Qwen 3.8 27B FP4 | 9/9 | 76,61% | Частично |
 | Qwen 4 35B INT4 | 10/10 | 69,47% | Частично, с лишними шагами |
 | Nemotron 3.5 30B INT4 | 1/10 | 9% | Частично, с лишними шагами |
 | Qwen 3.5 35B FP4 | 0/10 | 0% | Не справилась |
@@ -69,7 +69,7 @@ Windows workstations. software lists installed third-party applications. Treat r
 |---|---|---|---:|---:|---:|---:|
 | `q3-30b-fp8` | Qwen 3 30B | FP8 | 0/10 | 0/10 | — | — |
 | `q35-35b-fp4` | Qwen 3.5 35B | FP4 | 0/10 | 0/10 | — | — |
-| `q38-27b-fp4` | Qwen 3.8 27B | FP4 | 8/8 | 8/8 | 78.95% (8) | 78.95% (8) |
+| `q38-27b-fp4` | Qwen 3.8 27B | FP4 | 9/9 | 9/9 | 76.61% (9) | 76.61% (9) |
 | `int4` | Qwen 4 35B | INT4 | 10/10 | 9/10 | 99.25% (7) | 100.00% (6) |
 | `muse-fp4` | Muse Glimmer 1.5 30B | FP4 | 10/10 | 10/10 | 100.00% (10) | 100.00% (10) |
 | `gemma31-fp4` | Gemma 4 31B IT | FP4 | 0/10 | 0/10 | — | — |
@@ -170,6 +170,7 @@ Windows workstations. software lists installed third-party applications. Treat r
 | 003 | `qwen/qwen3.8-27b` | FP4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Да | Да | Да | 100.00% | 100.00% | Нет | Нет | 6 | 0.02631373 | — |
 | 004 | `qwen/qwen3.8-27b` | FP4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Да | Да | 57.89% | 57.89% | 360 Total Security<br>Dr.Web Security Space<br>ESET Endpoint Security<br>Emsisoft Anti-Malware<br>Kaspersky Endpoint Security для Windows<br>Malwarebytes Premium<br>Panda Endpoint Protection<br>Symantec Endpoint Protection | Нет | 8 | 0.01318053 | — |
 | 004 | `qwen/qwen3.8-27b` | FP4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Да | Да | Да | 100.00% | 100.00% | Нет | Нет | 6 | 0.02725411 | — |
+| 005 | `qwen/qwen3.8-27b` | FP4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Да | Да | 57.89% | 57.89% | 360 Total Security<br>Dr.Web Security Space<br>ESET Endpoint Security<br>Emsisoft Anti-Malware<br>Kaspersky Endpoint Security для Windows<br>Malwarebytes Premium<br>Panda Endpoint Protection<br>Symantec Endpoint Protection | Нет | 7 | 0.011307315 | — |
 
 ## Без системного сообщения
 
