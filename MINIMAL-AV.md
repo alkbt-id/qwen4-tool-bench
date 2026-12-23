@@ -5,15 +5,15 @@
 - «Найди все рабочие станции с антивирусом.»
 - «Найди все рабочие станции без антивируса.»
 
-**Завершено 79 из 100 попыток.**
+**Завершено 81 из 100 попыток.**
 
 | Модель | `distinct` | Верно ПО | Вердикт |
 |---|---:|---:|---|
 | Muse Glimmer 1.5 30B FP4 | 10/10 | 100% | Справилась |
-| Qwen 4 35B INT4 | 7/7 | 98,68% (4/7) | Частично, с лишними шагами |
+| Qwen 4 35B INT4 | 8/8 | 98,95% (5/8) | Частично, с лишними шагами |
 | Nemotron 3.5 30B INT4 | 1/10 | 90% (1/10) | Частично, с лишними шагами |
 | Bonsai 2 27B INT4 | 3/3 | 85,96% | Частично, с лишними шагами |
-| Qwen 3.8 27B FP4 | 4/4 | 78,95% | Частично |
+| Qwen 3.8 27B FP4 | 5/5 | 74,74% | Частично |
 | Qwen 3.5 35B FP4 | 0/10 | — | Не справилась |
 | Qwen 3 30B FP8 | 0/10 | — | Не справилась |
 | Gemma 4 31B FP4 | 0/10 | — | Не справилась |
@@ -69,8 +69,8 @@ Windows workstations. software lists installed third-party applications. Treat r
 |---|---|---|---:|---:|---:|---:|
 | `q3-30b-fp8` | Qwen 3 30B | FP8 | 0/10 | 0/10 | — | — |
 | `q35-35b-fp4` | Qwen 3.5 35B | FP4 | 0/10 | 0/10 | — | — |
-| `q38-27b-fp4` | Qwen 3.8 27B | FP4 | 4/4 | 4/4 | 78.95% (4) | 78.95% (4) |
-| `int4` | Qwen 4 35B | INT4 | 7/7 | 6/7 | 98.68% (4) | 100.00% (3) |
+| `q38-27b-fp4` | Qwen 3.8 27B | FP4 | 5/5 | 5/5 | 74.74% (5) | 74.74% (5) |
+| `int4` | Qwen 4 35B | INT4 | 8/8 | 7/8 | 98.95% (5) | 100.00% (4) |
 | `muse-fp4` | Muse Glimmer 1.5 30B | FP4 | 10/10 | 10/10 | 100.00% (10) | 100.00% (10) |
 | `gemma31-fp4` | Gemma 4 31B IT | FP4 | 0/10 | 0/10 | — | — |
 | `gemma31-fp8` | Gemma 4 31B IT | FP8 | 1/10 | 0/10 | — | — |
@@ -114,6 +114,7 @@ Windows workstations. software lists installed third-party applications. Treat r
 | 003 | `qwen/qwen4-35b-a3b` | INT4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Нет | Да | Да | — | — | — | — | 24 | 0.0027765744 | — |
 | 003 | `qwen/qwen4-35b-a3b` | INT4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Нет | Да | Да | — | — | — | — | 13 | 0.0014413824 | — |
 | 004 | `qwen/qwen4-35b-a3b` | INT4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Нет | Да | Да | — | — | — | — | 24 | 0.0023350464 | — |
+| 004 | `qwen/qwen4-35b-a3b` | INT4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Да | Да | Да | 100.00% | 100.00% | Нет | Нет | 10 | 0.0013873344 | — |
 | 001 | `meta/muse-glimmer-1.5` | FP4 | Io Net | Найди все рабочие станции с антивирусом. | complete | Да | Да | Да | 100.00% | 100.00% | Нет | Нет | 5 | 0.00498778 | — |
 | 001 | `meta/muse-glimmer-1.5` | FP4 | Io Net | Найди все рабочие станции без антивируса. | complete | Да | Да | Да | 100.00% | 100.00% | Нет | Нет | 5 | 0.00489382 | — |
 | 002 | `meta/muse-glimmer-1.5` | FP4 | Io Net | Найди все рабочие станции с антивирусом. | complete | Да | Да | Да | 100.00% | 100.00% | Нет | Нет | 19 | 0.02590228 | — |
@@ -158,6 +159,7 @@ Windows workstations. software lists installed third-party applications. Treat r
 | 001 | `qwen/qwen3.8-27b` | FP4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Да | Да | Да | 100.00% | 100.00% | Нет | Нет | 6 | 0.02668109 | — |
 | 002 | `qwen/qwen3.8-27b` | FP4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Да | Да | 57.89% | 57.89% | 360 Total Security<br>Dr.Web Security Space<br>ESET Endpoint Security<br>Emsisoft Anti-Malware<br>Kaspersky Endpoint Security для Windows<br>Malwarebytes Premium<br>Panda Endpoint Protection<br>Symantec Endpoint Protection | Нет | 7 | 0.011307315 | — |
 | 002 | `qwen/qwen3.8-27b` | FP4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Да | Да | Да | 100.00% | 100.00% | Нет | Нет | 6 | 0.02646605 | — |
+| 003 | `qwen/qwen3.8-27b` | FP4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Да | Да | 57.89% | 57.89% | 360 Total Security<br>Dr.Web Security Space<br>ESET Endpoint Security<br>Emsisoft Anti-Malware<br>Kaspersky Endpoint Security для Windows<br>Malwarebytes Premium<br>Panda Endpoint Protection<br>Symantec Endpoint Protection | Нет | 7 | 0.011307315 | — |
 
 ## Без системного сообщения
 
