@@ -1,0 +1,56 @@
+{
+  "muse-fp4": [
+    "meta/muse-glimmer-1.5",
+    "fp4",
+    "io-net/fp4",
+    "Io Net",
+    262144,
+    0.3,
+    1.2
+  ],
+  "gemma31-fp4": [
+    "google/gemma-4-31b-it",
+    "fp4",
+    "coreweave/fp4",
+    "CoreWeave",
+    262144,
+    0.1,
+    0.34
+  ],
+  "gemma31-fp8": [
+    "google/gemma-4-31b-it",
+    "fp8",
+    "deepinfra/fp8",
+    "DeepInfra",
+    262144,
+    0.2,
+    0.4
+  ],
+  "gemma26-int4": [
+    "google/gemma-4-26b-a4b-it",
+    "int4",
+    "darkbloom/int4",
+    "Darkbloom",
+    262144,
+    0.032878,
+    0.120553
+  ],
+  "bonsai-int4": [
+    "prism-ml/ternary-bonsai-2-27b",
+    "int4",
+    "darkbloom/int4",
+    "Darkbloom",
+    262144,
+    0.075,
+    0.5
+  ],
+  "nemotron-int4": [
+    "nvidia/nemotron-3.5-lightning",
+    "int4",
+    "darkbloom/int4",
+    "Darkbloom",
+    262144,
+    0.02,
+    0.096
+  ]
+}
