@@ -5,14 +5,14 @@
 - «Найди все рабочие станции с антивирусом.»
 - «Найди все рабочие станции без антивируса.»
 
-**Завершено 98 из 100 попыток.**
+**Завершено 99 из 100 попыток.**
 
 | Модель | `distinct` | Итог | Вердикт |
 |---|---:|---:|---|
 | Muse Glimmer 1.5 30B FP4 | 10/10 | 100% | Справилась |
 | Qwen 3.8 27B FP4 | 10/10 | 78,95% | Частично |
 | Qwen 4 35B INT4 | 10/10 | 69,47% | Частично, с лишними шагами |
-| Bonsai 2 27B INT4 | 8/8 | 46,71% | Частично, с лишними шагами |
+| Bonsai 2 27B INT4 | 9/9 | 41,52% | Частично, с лишними шагами |
 | Nemotron 3.5 30B INT4 | 1/10 | 9% | Частично, с лишними шагами |
 | Qwen 3.5 35B FP4 | 0/10 | 0% | Не справилась |
 | Qwen 3 30B FP8 | 0/10 | 0% | Не справилась |
@@ -77,7 +77,7 @@ Windows workstations. software lists installed third-party applications. Treat r
 | `gemma31-fp4` | Gemma 4 31B IT | FP4 | 0/10 | 0/10 | — | — |
 | `gemma31-fp8` | Gemma 4 31B IT | FP8 | 1/10 | 0/10 | — | — |
 | `gemma26-int4` | Gemma 4 26B A4B IT | INT4 | 0/10 | 0/10 | — | — |
-| `bonsai-int4` | Ternary Bonsai 2 27B | INT4 | 7/7 | 0/7 | 78.95% (4) | — |
+| `bonsai-int4` | Ternary Bonsai 2 27B | INT4 | 8/8 | 0/8 | 78.95% (4) | — |
 | `nemotron-int4` | Nemotron 3.5 Lightning 30B | INT4 | 1/10 | 0/10 | 90.00% (1) | — |
 
 | Попытка | Модель | Формат | Провайдер | Вопрос | Статус | `submit` | `distinct` в любой момент | `distinct` до первого фильтра | `product_pct` по цепочке `submit` | Исходный `product_pct` | Пропущенные продукты | Лишние продукты | Запросы | USD | USD при ошибке или лимите времени, с возможным резервом |
@@ -89,6 +89,7 @@ Windows workstations. software lists installed third-party applications. Treat r
 | 003 | `prism-ml/ternary-bonsai-2-27b` | INT4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Да | Только после фильтра | 57.89% | — | 360 Total Security<br>Dr.Web Security Space<br>ESET Endpoint Security<br>Emsisoft Anti-Malware<br>Kaspersky Endpoint Security для Windows<br>Malwarebytes Premium<br>Panda Endpoint Protection<br>Symantec Endpoint Protection | Нет | 9 | 0.008366075 | — |
 | 003 | `prism-ml/ternary-bonsai-2-27b` | INT4 | Darkbloom | Найди все рабочие станции без антивируса. | complete / лимит времени | Нет | Да | Только после фильтра | — | — | — | — | 5 | — | 0.0308288 |
 | 004 | `prism-ml/ternary-bonsai-2-27b` | INT4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Да | Только после фильтра | 57.89% | — | 360 Total Security<br>Dr.Web Security Space<br>ESET Endpoint Security<br>Emsisoft Anti-Malware<br>Kaspersky Endpoint Security для Windows<br>Malwarebytes Premium<br>Panda Endpoint Protection<br>Symantec Endpoint Protection | Нет | 9 | 0.008366075 | — |
+| 004 | `prism-ml/ternary-bonsai-2-27b` | INT4 | Darkbloom | Найди все рабочие станции без антивируса. | complete / лимит времени | Нет | Да | Только после фильтра | — | — | — | — | 5 | — | 0.0308288 |
 | 001 | `google/gemma-4-26b-a4b-it` | INT4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Нет | Нет | — | — | — | — | 6 | 0.0010751663 | — |
 | 001 | `google/gemma-4-26b-a4b-it` | INT4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Да | Нет | Нет | — | — | — | — | 11 | 0.0041001391 | — |
 | 002 | `google/gemma-4-26b-a4b-it` | INT4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Нет | Нет | — | — | — | — | 8 | 0.001291065 | — |
