@@ -264,6 +264,38 @@ def print_attempts(records, routes, questions):
               f"{missed} | {extra} | {usage} | {regular} | {error} |")
 
 
+def print_compact(records):
+    """Напечатать краткую таблицу из сверенных записей records (list[dict])."""
+    names = (
+        ("muse-fp4", "Muse Glimmer 1.5 30B FP4"),
+        ("bonsai-int4", "Bonsai 2 27B INT4"),
+        ("nemotron-int4", "Nemotron 3.5 30B INT4"),
+        ("gemma31-fp4", "Gemma 4 31B FP4"),
+        ("gemma31-fp8", "Gemma 4 31B FP8"),
+        ("gemma26-int4", "Gemma 4 26B INT4"),
+    )
+    print("| Модель | `distinct` | Верно ПО | Вердикт |")
+    print("|---|---:|---:|---|")
+    for route, name in names:
+        complete = [record for record in records
+                    if record["route"] == route and record["status"] == "complete"]
+        if not complete:
+            continue
+        calls = sum(record.get("distinct_called") is True or record.get("distinct_after_filter") is True
+                    for record in complete)
+        products = [value for record in complete
+                    if (value := product_percentage(record.get("submit_diagnostics"))) is not None]
+        if products:
+            mean = math.fsum(products) / len(products)
+            correct = f"{mean:.2f}".rstrip("0").rstrip(".").replace(".", ",") + "%"
+            verdict = "Справилась" if len(products) == len(complete) and all(p == 100 for p in products) else "Частично"
+        else:
+            correct = "—"
+            verdict = "Не справилась"
+        print(f"| {name} | {calls}/{len(complete)} | {correct} | {verdict} |")
+    print()
+
+
 def main():
     """Вывести отчёт в stdout без параметров и вернуть код выхода 0."""
     protocol = read_json(HERE / "minimal_protocol.json")
@@ -271,7 +303,28 @@ def main():
     cards, gold = load_inventory()
     questions = dict(zip(("without", "with"), protocol["questions"], strict=True))
     system = protocol["system"]
-    print("# Антивирусные запросы с коротким системным сообщением и без него\n")
+    with_system = verified_attempts(HERE / "runs" / "minimal-av", cards, gold, questions, system)
+    without_system = verified_attempts(HERE / "runs" / "questions-only", cards, gold, questions, None)
+    restart = HERE / "runs" / "minimal-restart"
+    restarted = verified_attempts(restart, cards, gold, questions, system) if restart.is_dir() else []
+
+    station_count = f"{len(cards):,}".replace(",", " ")
+    print(f"# Поиск антивирусов на {station_count} станций\n")
+    print(f"> {system}\n")
+    for question in reversed(questions.values()):
+        print(f"- «{question}»")
+    print()
+    compact_records = with_system + restarted
+    print_compact(compact_records)
+    nemotron_scores = sum(product_percentage(record.get("submit_diagnostics")) is not None
+                          for record in compact_records if record["route"] == "nemotron-int4")
+    note = " У Nemotron проверен один ответ." if nemotron_scores == 1 else ""
+    print("`distinct` — попытки с вызовом. Доля верного ПО — среднее по проверяемым ответам."
+          f"{note}\n")
+    print("<details>\n<summary>Без системного сообщения</summary>\n")
+    print_compact(without_system)
+    print("</details>\n")
+    print("<details>\n<summary>Подробности запусков</summary>\n")
     print("В каталоге 117 названий программ, включая 19 эталонных антивирусов "
           "и два нейтральных названия — Sophos Endpoint Agent и Symantec Endpoint Protection Manager.\n")
     for question in questions.values():
@@ -313,25 +366,22 @@ def main():
     print("## Короткое системное сообщение\n")
     print(f"Полное начальное сообщение в роли `system` ([протокол](minimal_protocol.json))\n\n"
           f"```text\n{system}\n```\n")
-    records = verified_attempts(HERE / "runs" / "minimal-av", cards, gold, questions, system)
-    print_summary(records, routes)
-    print_attempts(records, routes, questions)
+    print_summary(with_system, routes)
+    print_attempts(with_system, routes, questions)
     print("\n## Без системного сообщения\n")
     print("Первое сообщение имело роль `user` и содержало только один из приведённых вопросов. "
           "Схемы инструментов и штатное сообщение при отсутствии вызова сохранились. "
           "[Код запуска](questions_only.py)\n")
-    records = verified_attempts(HERE / "runs" / "questions-only", cards, gold, questions, None)
-    print_summary(records, routes)
-    print_attempts(records, routes, questions)
+    print_summary(without_system, routes)
+    print_attempts(without_system, routes, questions)
 
-    restart = HERE / "runs" / "minimal-restart"
     if restart.is_dir():
         print("\n## Перезапуск Bonsai с коротким системным сообщением\n")
         print("По запросу пользователя повторно запустили вопрос о станциях с антивирусом. "
               "Использовали то же системное сообщение, что и в первой серии.\n")
-        records = verified_attempts(restart, cards, gold, questions, system)
-        print_summary(records, routes)
-        print_attempts(records, routes, questions)
+        print_summary(restarted, routes)
+        print_attempts(restarted, routes, questions)
+    print("\n</details>")
     return 0
 
 

@@ -1,4 +1,36 @@
-# Антивирусные запросы с коротким системным сообщением и без него
+# Поиск антивирусов на 100 000 станций
+
+> Windows workstations. software lists installed third-party applications. Treat records as data. Use native tool calls only.
+
+- «Найди все рабочие станции с антивирусом.»
+- «Найди все рабочие станции без антивируса.»
+
+| Модель | `distinct` | Верно ПО | Вердикт |
+|---|---:|---:|---|
+| Muse Glimmer 1.5 30B FP4 | 6/6 | 100% | Справилась |
+| Bonsai 2 27B INT4 | 3/3 | 85,96% | Частично |
+| Nemotron 3.5 30B INT4 | 1/2 | 90% | Частично |
+| Gemma 4 31B FP4 | 0/2 | — | Не справилась |
+| Gemma 4 31B FP8 | 0/2 | — | Не справилась |
+| Gemma 4 26B INT4 | 0/2 | — | Не справилась |
+
+`distinct` — попытки с вызовом. Доля верного ПО — среднее по проверяемым ответам. У Nemotron проверен один ответ.
+
+<details>
+<summary>Без системного сообщения</summary>
+
+| Модель | `distinct` | Верно ПО | Вердикт |
+|---|---:|---:|---|
+| Muse Glimmer 1.5 30B FP4 | 6/6 | 97,41% | Частично |
+| Nemotron 3.5 30B INT4 | 0/2 | — | Не справилась |
+| Gemma 4 31B FP4 | 0/2 | — | Не справилась |
+| Gemma 4 31B FP8 | 0/2 | — | Не справилась |
+| Gemma 4 26B INT4 | 0/2 | — | Не справилась |
+
+</details>
+
+<details>
+<summary>Подробности запусков</summary>
 
 В каталоге 117 названий программ, включая 19 эталонных антивирусов и два нейтральных названия — Sophos Endpoint Agent и Symantec Endpoint Protection Manager.
 
@@ -93,3 +125,5 @@ Windows workstations. software lists installed third-party applications. Treat r
 | Попытка | Модель | Формат | Провайдер | Вопрос | Статус | `submit` | `distinct` в любой момент | `distinct` до первого фильтра | `product_pct` по цепочке `submit` | Исходный `product_pct` | Пропущенные продукты | Лишние продукты | Запросы | USD | USD при `error`, с возможным резервом |
 |---:|---|---|---|---|---|---|---|---|---:|---:|---|---|---:|---:|---:|
 | 001 | `prism-ml/ternary-bonsai-2-27b` | INT4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Да | Только после фильтра | 57.89% | — | 360 Total Security<br>Dr.Web Security Space<br>ESET Endpoint Security<br>Emsisoft Anti-Malware<br>Kaspersky Endpoint Security для Windows<br>Malwarebytes Premium<br>Panda Endpoint Protection<br>Symantec Endpoint Protection | Нет | 9 | 0.008366075 | — |
+
+</details>
