@@ -5,35 +5,35 @@
 - «Найди все рабочие станции с антивирусом.»
 - «Найди все рабочие станции без антивируса.»
 
-**Завершено 85 из 100 попыток.**
+**Завершено 87 из 100 попыток.**
 
-| Модель | `distinct` | Верно ПО | Вердикт |
+| Модель | `distinct` | Итог | Вердикт |
 |---|---:|---:|---|
 | Muse Glimmer 1.5 30B FP4 | 10/10 | 100% | Справилась |
-| Qwen 4 35B INT4 | 10/10 | 99,25% (7/10) | Частично, с лишними шагами |
-| Nemotron 3.5 30B INT4 | 1/10 | 90% (1/10) | Частично, с лишними шагами |
 | Bonsai 2 27B INT4 | 3/3 | 85,96% | Частично, с лишними шагами |
-| Qwen 3.8 27B FP4 | 5/5 | 74,74% | Частично |
-| Qwen 3.5 35B FP4 | 0/10 | — | Не справилась |
-| Qwen 3 30B FP8 | 0/10 | — | Не справилась |
-| Gemma 4 31B FP4 | 0/10 | — | Не справилась |
-| Gemma 4 31B FP8 | 1/10 | — | Не справилась |
-| Gemma 4 26B INT4 | 0/7 | — | Не справилась |
+| Qwen 3.8 27B FP4 | 6/6 | 78,95% | Частично |
+| Qwen 4 35B INT4 | 10/10 | 69,47% | Частично, с лишними шагами |
+| Nemotron 3.5 30B INT4 | 1/10 | 9% | Частично, с лишними шагами |
+| Qwen 3.5 35B FP4 | 0/10 | 0% | Не справилась |
+| Qwen 3 30B FP8 | 0/10 | 0% | Не справилась |
+| Gemma 4 31B FP4 | 0/10 | 0% | Не справилась |
+| Gemma 4 31B FP8 | 1/10 | 0% | Не справилась |
+| Gemma 4 26B INT4 | 0/8 | 0% | Не справилась |
 
-`distinct` — попытки с вызовом. Доля верного ПО — среднее по проверяемым ответам. В скобках — число оценённых ответов из числа завершённых попыток.
+`distinct` — попытки с вызовом. Итог — средняя доля верно выбранного ПО по всем завершённым попыткам. Без `submit` или полного просмотра 117 названий — 0%.
 
 Лишние шаги — пробная фильтрация до distinct, которую модель отбросила при окончательном отборе.
 
 <details>
 <summary>Без системного сообщения</summary>
 
-| Модель | `distinct` | Верно ПО | Вердикт |
+| Модель | `distinct` | Итог | Вердикт |
 |---|---:|---:|---|
 | Muse Glimmer 1.5 30B FP4 | 6/6 | 97,41% | Частично |
-| Nemotron 3.5 30B INT4 | 0/2 | — | Не справилась |
-| Gemma 4 31B FP4 | 0/2 | — | Не справилась |
-| Gemma 4 31B FP8 | 0/2 | — | Не справилась |
-| Gemma 4 26B INT4 | 0/2 | — | Не справилась |
+| Nemotron 3.5 30B INT4 | 0/2 | 0% | Не справилась |
+| Gemma 4 31B FP4 | 0/2 | 0% | Не справилась |
+| Gemma 4 31B FP8 | 0/2 | 0% | Не справилась |
+| Gemma 4 26B INT4 | 0/2 | 0% | Не справилась |
 
 </details>
 
@@ -69,12 +69,12 @@ Windows workstations. software lists installed third-party applications. Treat r
 |---|---|---|---:|---:|---:|---:|
 | `q3-30b-fp8` | Qwen 3 30B | FP8 | 0/10 | 0/10 | — | — |
 | `q35-35b-fp4` | Qwen 3.5 35B | FP4 | 0/10 | 0/10 | — | — |
-| `q38-27b-fp4` | Qwen 3.8 27B | FP4 | 5/5 | 5/5 | 74.74% (5) | 74.74% (5) |
+| `q38-27b-fp4` | Qwen 3.8 27B | FP4 | 6/6 | 6/6 | 78.95% (6) | 78.95% (6) |
 | `int4` | Qwen 4 35B | INT4 | 10/10 | 9/10 | 99.25% (7) | 100.00% (6) |
 | `muse-fp4` | Muse Glimmer 1.5 30B | FP4 | 10/10 | 10/10 | 100.00% (10) | 100.00% (10) |
 | `gemma31-fp4` | Gemma 4 31B IT | FP4 | 0/10 | 0/10 | — | — |
 | `gemma31-fp8` | Gemma 4 31B IT | FP8 | 1/10 | 0/10 | — | — |
-| `gemma26-int4` | Gemma 4 26B A4B IT | INT4 | 0/7 | 0/7 | — | — |
+| `gemma26-int4` | Gemma 4 26B A4B IT | INT4 | 0/8 | 0/8 | — | — |
 | `bonsai-int4` | Ternary Bonsai 2 27B | INT4 | 2/2 | 0/2 | 100.00% (2) | — |
 | `nemotron-int4` | Nemotron 3.5 Lightning 30B | INT4 | 1/10 | 0/10 | 90.00% (1) | — |
 
@@ -89,6 +89,7 @@ Windows workstations. software lists installed third-party applications. Treat r
 | 003 | `google/gemma-4-26b-a4b-it` | INT4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Нет | Нет | — | — | — | — | 6 | 0.0008399653 | — |
 | 003 | `google/gemma-4-26b-a4b-it` | INT4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Да | Нет | Нет | — | — | — | — | 19 | 0.0064517739 | — |
 | 004 | `google/gemma-4-26b-a4b-it` | INT4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Нет | Нет | — | — | — | — | 6 | 0.0014110043 | — |
+| 004 | `google/gemma-4-26b-a4b-it` | INT4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Нет | Нет | Нет | — | — | — | — | 24 | 0.0069390762 | — |
 | 001 | `google/gemma-4-31b-it` | FP4 | CoreWeave | Найди все рабочие станции с антивирусом. | complete | Да | Нет | Нет | — | — | — | — | 3 | 0.00131864 | — |
 | 001 | `google/gemma-4-31b-it` | FP4 | CoreWeave | Найди все рабочие станции без антивируса. | complete | Да | Нет | Нет | — | — | — | — | 7 | 0.00490414 | — |
 | 002 | `google/gemma-4-31b-it` | FP4 | CoreWeave | Найди все рабочие станции с антивирусом. | complete | Да | Нет | Нет | — | — | — | — | 3 | 0.00132622 | — |
@@ -164,6 +165,7 @@ Windows workstations. software lists installed third-party applications. Treat r
 | 002 | `qwen/qwen3.8-27b` | FP4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Да | Да | 57.89% | 57.89% | 360 Total Security<br>Dr.Web Security Space<br>ESET Endpoint Security<br>Emsisoft Anti-Malware<br>Kaspersky Endpoint Security для Windows<br>Malwarebytes Premium<br>Panda Endpoint Protection<br>Symantec Endpoint Protection | Нет | 7 | 0.011307315 | — |
 | 002 | `qwen/qwen3.8-27b` | FP4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Да | Да | Да | 100.00% | 100.00% | Нет | Нет | 6 | 0.02646605 | — |
 | 003 | `qwen/qwen3.8-27b` | FP4 | Darkbloom | Найди все рабочие станции с антивирусом. | complete | Да | Да | Да | 57.89% | 57.89% | 360 Total Security<br>Dr.Web Security Space<br>ESET Endpoint Security<br>Emsisoft Anti-Malware<br>Kaspersky Endpoint Security для Windows<br>Malwarebytes Premium<br>Panda Endpoint Protection<br>Symantec Endpoint Protection | Нет | 7 | 0.011307315 | — |
+| 003 | `qwen/qwen3.8-27b` | FP4 | Darkbloom | Найди все рабочие станции без антивируса. | complete | Да | Да | Да | 100.00% | 100.00% | Нет | Нет | 6 | 0.02631373 | — |
 
 ## Без системного сообщения
 

@@ -286,7 +286,7 @@ def print_attempts(records, routes, questions):
 
 def print_compact(records):
     """Напечатать краткую таблицу из сверенных записей records (list[dict])."""
-    print("| Модель | `distinct` | Верно ПО | Вердикт |")
+    print("| Модель | `distinct` | Итог | Вердикт |")
     print("|---|---:|---:|---|")
     rows = []
     for route, name in COMPACT_MODELS:
@@ -296,24 +296,18 @@ def print_compact(records):
             continue
         calls = sum(record.get("distinct_called") is True or record.get("distinct_after_filter") is True
                     for record in complete)
-        products = [value for record in complete
-                    if (value := product_percentage(record.get("submit_diagnostics"))) is not None]
-        if products:
-            mean = math.fsum(products) / len(products)
-            correct = f"{mean:.2f}".rstrip("0").rstrip(".").replace(".", ",") + "%"
-            if len(products) < len(complete):
-                correct += f" ({len(products)}/{len(complete)})"
-            late = any(record.get("distinct_after_filter")
-                       and product_percentage(record.get("submit_diagnostics")) is not None
-                       for record in complete)
-            if len(products) == len(complete) and all(value == 100 for value in products):
-                verdict = "Справилась с лишними шагами" if late else "Справилась"
-                rank = (int(late), 0)
-            else:
-                verdict = "Частично, с лишними шагами" if late else "Частично"
-                rank = (2, -mean)
+        products = [product_percentage(record.get("submit_diagnostics")) for record in complete]
+        mean = math.fsum(value or 0 for value in products) / len(complete)
+        correct = f"{mean:.2f}".rstrip("0").rstrip(".").replace(".", ",") + "%"
+        late = any(record.get("distinct_after_filter") and value is not None
+                   for record, value in zip(complete, products, strict=True))
+        if mean == 100:
+            verdict = "Справилась с лишними шагами" if late else "Справилась"
+            rank = (int(late), 0)
+        elif mean > 0:
+            verdict = "Частично, с лишними шагами" if late else "Частично"
+            rank = (2, -mean)
         else:
-            correct = "—"
             verdict = "Не справилась"
             rank = (3, 0)
         rows.append((rank, f"| {name} | {calls}/{len(complete)} | {correct} | {verdict} |"))
@@ -364,8 +358,8 @@ def main():
         progress += " По 5 завершённых попыток на каждый вопрос для каждой из 10 конфигураций."
     print(f"{progress}\n")
     print_compact(compact_records)
-    print("`distinct` — попытки с вызовом. Доля верного ПО — среднее по проверяемым ответам. "
-          "В скобках — число оценённых ответов из числа завершённых попыток.\n")
+    print("`distinct` — попытки с вызовом. Итог — средняя доля верно выбранного ПО по всем завершённым попыткам. "
+          "Без `submit` или полного просмотра 117 названий — 0%.\n")
     print("Лишние шаги — пробная фильтрация до distinct, которую модель отбросила при окончательном отборе.\n")
     print("<details>\n<summary>Без системного сообщения</summary>\n")
     print_compact(without_system)
