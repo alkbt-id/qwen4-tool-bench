@@ -1,5 +1,6 @@
 """Вывести Markdown-отчёт по двум минимальным антивирусным сериям."""
 
+from collections import Counter
 from copy import deepcopy
 import json
 import math
@@ -27,6 +28,18 @@ MODEL_NAMES = {
     "prism-ml/ternary-bonsai-2-27b": "Ternary Bonsai 2 27B",
     "nvidia/nemotron-3.5-lightning": "Nemotron 3.5 Lightning 30B",
 }
+COMPACT_MODELS = (
+    ("muse-fp4", "Muse Glimmer 1.5 30B FP4"),
+    ("int4", "Qwen 4 35B INT4"),
+    ("q38-27b-fp4", "Qwen 3.8 27B FP4"),
+    ("q35-35b-fp4", "Qwen 3.5 35B FP4"),
+    ("q3-30b-fp8", "Qwen 3 30B FP8"),
+    ("bonsai-int4", "Bonsai 2 27B INT4"),
+    ("nemotron-int4", "Nemotron 3.5 30B INT4"),
+    ("gemma31-fp4", "Gemma 4 31B FP4"),
+    ("gemma31-fp8", "Gemma 4 31B FP8"),
+    ("gemma26-int4", "Gemma 4 26B INT4"),
+)
 
 
 def read_json(path):
@@ -132,6 +145,8 @@ def verified_attempts(root, cards, gold, questions, system):
         if path.parent.name != route or path.name != trial_name(number, route, target):
             raise ValueError(f"Имя файла не соответствует записи в {path}")
         status = record["status"]
+        if status == "running":
+            continue
         log_path = path.parent / "logs" / path.with_suffix(".jsonl").name
         expected = [{"role": "user", "content": questions[target]}]
         if system is not None:
@@ -271,22 +286,10 @@ def print_attempts(records, routes, questions):
 
 def print_compact(records):
     """Напечатать краткую таблицу из сверенных записей records (list[dict])."""
-    names = (
-        ("muse-fp4", "Muse Glimmer 1.5 30B FP4"),
-        ("int4", "Qwen 4 35B INT4"),
-        ("q38-27b-fp4", "Qwen 3.8 27B FP4"),
-        ("q35-35b-fp4", "Qwen 3.5 35B FP4"),
-        ("q3-30b-fp8", "Qwen 3 30B FP8"),
-        ("bonsai-int4", "Bonsai 2 27B INT4"),
-        ("nemotron-int4", "Nemotron 3.5 30B INT4"),
-        ("gemma31-fp4", "Gemma 4 31B FP4"),
-        ("gemma31-fp8", "Gemma 4 31B FP8"),
-        ("gemma26-int4", "Gemma 4 26B INT4"),
-    )
     print("| Модель | `distinct` | Верно ПО | Вердикт |")
     print("|---|---:|---:|---|")
     rows = []
-    for route, name in names:
+    for route, name in COMPACT_MODELS:
         complete = [record for record in records
                     if record["route"] == route and record["status"] == "complete"]
         if not complete:
@@ -298,8 +301,8 @@ def print_compact(records):
         if products:
             mean = math.fsum(products) / len(products)
             correct = f"{mean:.2f}".rstrip("0").rstrip(".").replace(".", ",") + "%"
-            if route == "nemotron-int4" and len(products) == 1:
-                correct += " (1 ответ)"
+            if len(products) < len(complete):
+                correct += f" ({len(products)}/{len(complete)})"
             late = any(record.get("distinct_after_filter")
                        and product_percentage(record.get("submit_diagnostics")) is not None
                        for record in complete)
@@ -319,6 +322,17 @@ def print_compact(records):
     print()
 
 
+def balanced_attempts(records):
+    """Вернуть True, если у каждой модели по пять завершений на каждый вопрос.
+
+    records (list[dict]) содержит попытки основной серии и перезапуска с
+    полями route (маршрут), target (категория вопроса) и status (статус).
+    """
+    counts = Counter((record["route"], record["target"]) for record in records
+                     if record["status"] == "complete")
+    return all(counts[route, target] == 5 for route, _ in COMPACT_MODELS for target in TARGETS)
+
+
 def main():
     """Вывести отчёт в stdout без параметров и вернуть код выхода 0."""
     protocol = read_json(HERE / "minimal_protocol.json")
@@ -335,15 +349,23 @@ def main():
     restart = HERE / "runs" / "minimal-restart"
     restarted = verified_attempts(restart, cards, gold, questions, system) if restart.is_dir() else []
 
+    compact_records = with_system + restarted
     station_count = f"{len(cards):,}".replace(",", " ")
     print(f"# Поиск антивирусов на {station_count} станций\n")
     print(f"> {system}\n")
     for question in reversed(questions.values()):
         print(f"- «{question}»")
     print()
-    compact_records = with_system + restarted
+    compact_routes = {route for route, _ in COMPACT_MODELS}
+    completed = sum(record["status"] == "complete" and record["route"] in compact_routes
+                    for record in compact_records)
+    progress = f"**Завершено {completed} из 100 попыток.**"
+    if completed == 100 and balanced_attempts(compact_records):
+        progress += " По 5 завершённых попыток на каждый вопрос для каждой из 10 конфигураций."
+    print(f"{progress}\n")
     print_compact(compact_records)
-    print("`distinct` — попытки с вызовом. Доля верного ПО — среднее по проверяемым ответам.\n")
+    print("`distinct` — попытки с вызовом. Доля верного ПО — среднее по проверяемым ответам. "
+          "В скобках — число оценённых ответов из числа завершённых попыток.\n")
     print("Лишние шаги — пробная фильтрация до distinct, которую модель отбросила при окончательном отборе.\n")
     print("<details>\n<summary>Без системного сообщения</summary>\n")
     print_compact(without_system)
@@ -385,7 +407,7 @@ def main():
           "попытки.\n")
     print("Для `error` сумма вынесена в отдельный столбец. Она может включать подтверждённые "
           "расходы предыдущих запросов и резерв по последнему запросу. Журналы не содержат разбивки "
-          "этой суммы. `running` означает, что итоговая запись ещё отсутствует.\n")
+          "этой суммы. Текущие попытки появятся после сохранения итоговой записи.\n")
 
     print("## Короткое системное сообщение\n")
     print(f"Полное начальное сообщение в роли `system` ([протокол](minimal_protocol.json))\n\n"
