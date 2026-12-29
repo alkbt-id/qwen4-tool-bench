@@ -2,6 +2,8 @@
 
 На инвентаре из 100 000 синтетических рабочих станций Windows проверяем, может ли модель сама распознать антивирусы по названиям программ и найти станции с ними или без них.
 
+В папке [`av-query-bench`](av-query-bench/README.md) лежит более ранний эксперимент на ту же тему: модели составляют поисковые запросы к инвентарю. По нему есть [статья](https://alkbt-id.github.io/qwen4-tool-bench/av-query-bench/docs/).
+
 Системное сообщение
 
 > Windows workstations. software lists installed third-party applications.\

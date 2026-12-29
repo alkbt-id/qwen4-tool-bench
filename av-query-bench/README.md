@@ -1,15 +1,15 @@
 # Поиск по инвентарю рабочих станций с помощью языковых моделей
 
-**[Читать статью](https://alkbt-id.github.io/av-query-bench/)** · [Архитектура харнесса](https://alkbt-id.github.io/av-query-bench/#harness) · [Трасса исполнения](https://alkbt-id.github.io/av-query-bench/#trace)
+**[Читать статью](https://alkbt-id.github.io/qwen4-tool-bench/av-query-bench/docs/)** · [Архитектура харнесса](https://alkbt-id.github.io/qwen4-tool-bench/av-query-bench/docs/#harness) · [Трасса исполнения](https://alkbt-id.github.io/qwen4-tool-bench/av-query-bench/docs/#trace)
 
 В финальных сериях compact-04 и compact-05 модели составляли запросы для поиска станций со сторонним антивирусом и без него. В каждой серии было по 16 задач. В compact-04 модели вернули 13 выборок, из них 6 точных. В compact-05 модели вернули 16 выборок, из них 10 точных, а у 14 выборок F1 превысила 0,97. Сравнение выполнено по синтетическому эталону без ИИ-судьи.
 
 - [Результаты сравнения в JSON](docs/data/compact.json)
 - [Код обработки опубликованных результатов](public_results.py) и [инструкция по проверке](PUBLIC-RUN.md)
-- [Постановка задачи](https://alkbt-id.github.io/av-query-bench/#first) · [Результаты](https://alkbt-id.github.io/av-query-bench/#models) · [Классы моделей](https://alkbt-id.github.io/av-query-bench/#classes)
+- [Постановка задачи](https://alkbt-id.github.io/qwen4-tool-bench/av-query-bench/docs/#first) · [Результаты](https://alkbt-id.github.io/qwen4-tool-bench/av-query-bench/docs/#models) · [Классы моделей](https://alkbt-id.github.io/qwen4-tool-bench/av-query-bench/docs/#classes)
 - [Офлайн-версия статьи](docs/index.html) и [отчёт compact-05](COMPACT-05-REPORT.md)
 
-Эта команда проверяет опубликованные результаты без сети. Запустите её из корня репозитория.
+Эта команда проверяет опубликованные результаты без сети. Запустите её из папки `av-query-bench`.
 
 ```sh
 python3 -B public_results.py verify
